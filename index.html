@@ -35,20 +35,25 @@
         extend: {
           colors: {
             navy: {
+              50: '#F1F5F9',
+              100: '#E2E8F0',
+              200: '#CBD5E1',
+              600: '#27477A',
               700: '#1E3A6E',
-              800: '#182B4D',
+              800: '#162848',
               900: '#0F1D35',
-              950: '#0A1426',
+              950: '#091221',
             },
             gold: {
-              50: '#FDF9F0',
-              100: '#FBF5E8',
-              200: '#F6E6C3',
-              300: '#EFCF91',
-              400: '#E0B65A',
+              50: '#FDFBF5',
+              100: '#FAF3E1',
+              200: '#F3E2BA',
+              300: '#E8C984',
+              400: '#DFB65C',
               500: '#C89B3C',
-              600: '#B08428',
-              700: '#8C671E',
+              600: '#A87E25',
+              700: '#846018',
+              800: '#644812',
             },
             canvas: '#F8F7F4',
           },
@@ -67,19 +72,105 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    body { font-family: 'DM Sans', sans-serif; }
-    h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    :root {
+      color-scheme: light;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Fluid Responsive Typography System */
+    .type-display {
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    .type-h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .type-h2 {
+      font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      font-weight: 800;
+    }
+    .type-eyebrow {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 0.6875rem;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Restrained Luxury Gradients */
     .gold-gradient-text {
-      background: linear-gradient(135deg, #F3D084 0%, #C89B3C 100%);
+      background: linear-gradient(135deg, #E8C984 0%, #C89B3C 55%, #A87E25 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .hero-ambient {
+      background:
+        radial-gradient(60% 70% at 85% 15%, rgba(200, 155, 60, 0.11) 0%, transparent 65%),
+        radial-gradient(50% 60% at 10% 90%, rgba(15, 29, 53, 0.05) 0%, transparent 60%),
+        linear-gradient(180deg, #FDFCFA 0%, #F8F7F4 60%, #F2EFE9 100%);
+    }
+    .dark .hero-ambient {
+      background:
+        radial-gradient(55% 65% at 85% 15%, rgba(200, 155, 60, 0.12) 0%, transparent 65%),
+        radial-gradient(50% 60% at 10% 85%, rgba(30, 58, 110, 0.28) 0%, transparent 65%),
+        linear-gradient(180deg, #0F1D35 0%, #091221 100%);
+    }
+    .cta-ambient {
+      background:
+        radial-gradient(65% 80% at 50% 0%, rgba(200, 155, 60, 0.16) 0%, transparent 70%),
+        linear-gradient(180deg, #0F1D35 0%, #091221 100%);
+    }
+
+    /* Custom Scrollbar */
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 4px; }
     .dark .custom-scrollbar::-webkit-scrollbar-track { background: #0F1D35; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
     .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #1E293B; }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Minimalist Header & Scroll Depth */
+    .site-header {
+      view-transition-name: site-header;
+      transition: background-color 220ms ease, border-color 220ms ease, box-shadow 260ms ease;
+    }
+    .site-header.is-scrolled {
+      box-shadow: 0 10px 30px -15px rgba(15, 29, 53, 0.14);
+    }
+    .dark .site-header.is-scrolled {
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+    .site-main {
+      view-transition-name: page-content;
+    }
+    .wa-fab-wrap {
+      view-transition-name: wa-fab;
+    }
 
     /* Minimalist Navbar Animated Gold Underline */
     .nav-link {
@@ -97,46 +188,178 @@
       bottom: -2px;
       height: 2px;
       border-radius: 2px;
-      background: linear-gradient(90deg, #E0B65A, #C89B3C);
+      background: linear-gradient(90deg, #E8C984, #C89B3C);
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 280ms var(--ease-out-quart);
     }
     .nav-link:hover::after,
     .nav-link[aria-current="page"]::after {
       transform: scaleX(1);
     }
 
-    /* Smooth View & Modal Transitions */
-    .view-panel:not(.hidden) {
-      animation: panelEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    /* Primary Gold CTA with Subtle Metallic Sheen */
+    .btn-gold-sheen {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #E5C16E 0%, #C89B3C 55%, #B5872B 100%);
+      transition: transform 220ms var(--ease-out-quart), box-shadow 240ms ease, filter 200ms ease;
     }
-    @keyframes panelEnter {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .btn-gold-sheen::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-gold-sheen:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -8px rgba(200, 155, 60, 0.42);
+      }
+      .btn-gold-sheen:hover::before {
+        animation: goldSheenSweep 650ms var(--ease-out-expo) forwards;
+      }
+    }
+    @keyframes goldSheenSweep {
+      from { left: -120%; }
+      to { left: 150%; }
     }
 
-    .modal-backdrop:not(.hidden) {
-      animation: fadeIn 180ms ease-out both;
+    /* Same-Document View Transitions (Native API + Fallback) */
+    @keyframes vtFadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-6px); }
     }
-    .modal-backdrop:not(.hidden) .modal-card {
-      animation: modalPop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    @keyframes vtFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::view-transition-old(page-content) {
+      animation: vtFadeOut 180ms ease-in both;
+    }
+    ::view-transition-new(page-content) {
+      animation: vtFadeIn 280ms var(--ease-out-expo) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+    }
+
+    /* Fallback View & Modal Transitions */
+    @media (prefers-reduced-motion: no-preference) {
+      .view-panel:not(.hidden) {
+        animation: panelEnter 300ms var(--ease-out-expo) both;
+      }
+      .modal-backdrop:not(.hidden) {
+        animation: fadeIn 180ms ease-out both;
+      }
+      .modal-backdrop:not(.hidden) .modal-card {
+        animation: modalPop 280ms var(--ease-out-expo) both;
+      }
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Elegant Running Text (Marquee) with Edge Fade & Pause Controls */
+    .marquee-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .marquee-track {
+        animation: marqueeScroll 38s linear infinite;
+      }
+      .marquee-shell:hover .marquee-track,
+      .marquee-shell:focus-within .marquee-track,
+      .marquee-shell.is-paused .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+      .marquee-duplicate {
+        display: none;
+      }
+      .marquee-mask {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Smooth Accordion (FAQ & Mobile Drawer) */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 280ms var(--ease-out-quart), opacity 220ms ease;
+    }
+    .accordion-body[data-open="true"] {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 240ms var(--ease-out-quart), color 180ms ease;
+    }
+    button[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Staggered Scroll Reveal (Opt-In Motion Only) */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 480ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Natural Interactions: Hover, Press & Accessible Focus */
     :where(button, a) {
-      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease, transform 200ms var(--ease-out-quart);
     }
-    :where(button):active:not(:disabled) {
-      transform: scale(0.97);
+    @media (prefers-reduced-motion: no-preference) {
+      :where(button):active:not(:disabled) {
+        transform: scale(0.98);
+      }
     }
     :where(a, button, input, select, textarea):focus-visible {
       outline: 2px solid #C89B3C;
@@ -145,37 +368,31 @@
 
     /* Smooth Card Hover Elevation */
     .card-hover {
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+      transition: transform 280ms var(--ease-out-quart), box-shadow 280ms var(--ease-out-quart), border-color 220ms ease, background-color 200ms ease;
     }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px -10px rgba(15, 29, 53, 0.14), 0 6px 12px -6px rgba(200, 155, 60, 0.14);
-    }
-    .dark .card-hover:hover {
-      box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.5), 0 6px 14px -6px rgba(200, 155, 60, 0.16);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    @media (prefers-reduced-motion: no-preference) {
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px -14px rgba(15, 29, 53, 0.14), 0 6px 14px -6px rgba(200, 155, 60, 0.16);
       }
-      .card-hover:hover { transform: none; }
+      .dark .card-hover:hover {
+        box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.55), 0 6px 16px -6px rgba(200, 155, 60, 0.18);
+      }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-gold-500 selection:text-white flex flex-col min-h-screen transition-colors duration-200">
+<body class="bg-canvas text-slate-800 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-gold-500 selection:text-white flex flex-col min-h-screen transition-colors duration-200">
 
   <!-- Minimalist Single-Row Navigation Header -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-navy-800/80 transition-colors">
+  <header id="site-header" class="site-header sticky top-0 z-40 bg-white/90 dark:bg-navy-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-navy-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
       <!-- Brand Wordmark -->
-      <a href="#beranda" onclick="showView('home')" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+      <a href="#beranda" onclick="event.preventDefault(); showView('home')" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
         <div>
-          <span class="block font-heading font-extrabold text-base sm:text-lg tracking-[0.14em] text-slate-900 dark:text-white leading-tight group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors">
+          <span class="block font-heading font-extrabold text-base sm:text-lg tracking-[0.15em] text-navy-900 dark:text-white leading-tight group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors">
             LIEBE PYRUS
           </span>
-          <span class="block text-[9px] tracking-[0.26em] text-gold-600 dark:text-gold-400 font-bold uppercase mt-0.5">
+          <span class="block text-[9px] tracking-[0.28em] text-gold-700 dark:text-gold-400 font-bold uppercase mt-0.5">
             INDONESIA
           </span>
         </div>
@@ -183,75 +400,79 @@
 
       <!-- Desktop Navigation Menu (Single-line, Minimalist, Gold Underline) -->
       <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm font-medium">
-        <button onclick="showView('home')" id="nav-home" aria-current="page" class="nav-link text-slate-900 dark:text-white font-semibold">
+        <button onclick="showView('home')" id="nav-home" aria-current="page" class="nav-link text-navy-900 dark:text-white font-semibold">
           Beranda
         </button>
-        <button onclick="showView('catalog')" id="nav-catalog" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="showView('catalog')" id="nav-catalog" class="nav-link text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white">
           Produk
         </button>
-        <button onclick="showView('seminar-kit')" id="nav-seminar-kit" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="showView('seminar-kit')" id="nav-seminar-kit" class="nav-link text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white">
           Seminar Kit
         </button>
-        <button onclick="showView('services')" id="nav-services" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="showView('services')" id="nav-services" class="nav-link text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white">
           Layanan
         </button>
-        <button onclick="showView('quality')" id="nav-quality" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="showView('quality')" id="nav-quality" class="nav-link text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white">
           Kualitas
         </button>
-        <button onclick="showView('contact')" id="nav-contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="showView('contact')" id="nav-contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white">
           Kontak
         </button>
       </nav>
 
       <!-- Minimalist Action Area -->
       <div class="hidden sm:flex items-center gap-3 shrink-0 whitespace-nowrap">
-        <button id="theme-toggle-desktop" onclick="toggleTheme()" title="Ganti Mode Terang / Gelap" aria-label="Toggle Theme" class="w-9 h-9 rounded-full border border-slate-200 dark:border-navy-700 bg-slate-50 hover:bg-slate-100 dark:bg-navy-800 dark:hover:bg-navy-700 text-slate-600 dark:text-gold-400 flex items-center justify-center hover:rotate-12">
+        <button id="theme-toggle-desktop" onclick="toggleTheme()" title="Ganti Mode Terang / Gelap" aria-label="Toggle Theme" class="w-9 h-9 rounded-full border border-slate-200 dark:border-navy-700 bg-canvas hover:bg-slate-100 dark:bg-navy-900 dark:hover:bg-navy-800 text-slate-600 dark:text-gold-400 flex items-center justify-center hover:rotate-12">
           <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
           <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
         </button>
 
-        <button onclick="showView('catalog')" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-600 text-navy-950 font-heading font-bold text-xs tracking-wide shadow-sm hover:shadow-md hover:-translate-y-0.5">
+        <button onclick="showView('catalog')" class="btn-gold-sheen px-5 py-2.5 rounded-lg text-navy-950 font-heading font-bold text-xs tracking-wide shadow-sm">
           Lihat Katalog
         </button>
       </div>
 
       <!-- Mobile Menu Toggle -->
       <div class="flex items-center gap-2 lg:hidden">
-        <button onclick="toggleTheme()" aria-label="Toggle Theme Mobile" class="p-2 rounded-full border border-slate-200 dark:border-navy-700 bg-slate-50 dark:bg-navy-800 text-slate-700 dark:text-gold-400">
+        <button onclick="toggleTheme()" aria-label="Toggle Theme Mobile" class="p-2 rounded-full border border-slate-200 dark:border-navy-700 bg-canvas dark:bg-navy-900 text-slate-700 dark:text-gold-400">
           <svg id="theme-icon-sun-mob" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
           <svg id="theme-icon-moon-mob" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
         </button>
-        <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="p-2 text-slate-700 dark:text-slate-300 hover:text-navy-950 dark:hover:text-white">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka Menu" class="p-2 text-slate-700 dark:text-slate-300 hover:text-navy-950 dark:hover:text-white">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-drawer" class="hidden lg:hidden border-t border-slate-200 dark:border-navy-800 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md px-4 py-4 space-y-1.5 shadow-xl">
-      <button onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 font-medium text-sm">Beranda</button>
-      <button onclick="showView('catalog'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 font-medium text-sm">Produk</button>
-      <button onclick="showView('seminar-kit'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 font-medium text-sm">Seminar Kit</button>
-      <button onclick="showView('services'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 font-medium text-sm">Layanan</button>
-      <button onclick="showView('quality'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 font-medium text-sm">Kualitas</button>
-      <button onclick="showView('contact'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 font-medium text-sm">Kontak</button>
-      
-      <div class="pt-3 mt-2 border-t border-slate-100 dark:border-navy-800 space-y-2">
-        <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg border border-slate-200 dark:border-navy-800 bg-slate-50 dark:bg-navy-900 text-slate-800 dark:text-slate-200 font-medium text-xs">
-          <span>Tema Tampilan</span>
-          <span class="font-bold text-gold-600 dark:text-gold-400" id="theme-status-text">Mode Terang (Light)</span>
-        </button>
-        <a href="https://wa.me/6289677366058?text=Halo%20Agung%20Hiday%20(Liebe%20Pyrus)%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20merchandise%20perusahaan." target="_blank" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 11.7c0 4.6-3.8 8.3-8.4 8.3-1.4 0-2.7-.3-3.9-.9L4 20l1-3.5C4.2 15.1 3.8 13.5 3.8 12c0-4.6 3.8-8.3 8.4-8.3S20.6 7.1 20 11.7z"/><path d="M9.2 8.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.8 2.8 4.4 3.8 2.1.8 2.5.6 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.8-.9c-.3-.1-.5-.2-.7.2l-.6.8c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z"/></svg>
-          <span>Chat WhatsApp (Agung Hiday)</span>
-        </a>
-        <button onclick="showView('catalog'); toggleMobileMenu()" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 text-navy-950 font-heading font-bold text-xs shadow-sm">Lihat Katalog</button>
+    <!-- Mobile Drawer (Smooth Grid Accordion) -->
+    <div id="mobile-drawer" data-open="false" class="accordion-body lg:hidden border-slate-200 dark:border-navy-800 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md shadow-xl">
+      <div class="accordion-inner">
+        <div class="px-4 py-4 space-y-1.5 border-t border-slate-200/80 dark:border-navy-800/80">
+          <button onclick="showView('home'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-900 font-medium text-sm">Beranda</button>
+          <button onclick="showView('catalog'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-900 font-medium text-sm">Produk</button>
+          <button onclick="showView('seminar-kit'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-900 font-medium text-sm">Seminar Kit</button>
+          <button onclick="showView('services'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-900 font-medium text-sm">Layanan</button>
+          <button onclick="showView('quality'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-900 font-medium text-sm">Kualitas</button>
+          <button onclick="showView('contact'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-slate-800 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-900 font-medium text-sm">Kontak</button>
+          
+          <div class="pt-3 mt-2 border-t border-slate-100 dark:border-navy-800 space-y-2.5">
+            <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg border border-slate-200 dark:border-navy-800 bg-canvas dark:bg-navy-900 text-slate-800 dark:text-slate-200 font-medium text-sm">
+              <span>Tema Tampilan</span>
+              <span class="font-bold text-gold-700 dark:text-gold-400 text-xs" id="theme-status-text">Mode Terang (Light)</span>
+            </button>
+            <a href="https://wa.me/6289677366058?text=Halo%20Agung%20Hiday%20(Liebe%20Pyrus)%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20merchandise%20perusahaan." target="_blank" class="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-heading font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 11.7c0 4.6-3.8 8.3-8.4 8.3-1.4 0-2.7-.3-3.9-.9L4 20l1-3.5C4.2 15.1 3.8 13.5 3.8 12c0-4.6 3.8-8.3 8.4-8.3S20.6 7.1 20 11.7z"/><path d="M9.2 8.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.8 2.8 4.4 3.8 2.1.8 2.5.6 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.8-.9c-.3-.1-.5-.2-.7.2l-.6.8c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z"/></svg>
+              <span>Chat WhatsApp (Agung Hiday)</span>
+            </a>
+            <button onclick="showView('catalog'); toggleMobileMenu(false)" class="btn-gold-sheen w-full py-2.5 rounded-lg text-navy-950 font-heading font-bold text-sm shadow-sm">Lihat Katalog</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- VIEW CONTAINER -->
-  <main class="flex-grow">
+  <main class="site-main flex-grow">
     
     <!-- ========================================== -->
     <!-- VIEW: BERANDA (HOMEPAGE)                   -->
@@ -259,84 +480,84 @@
     <div id="view-home" class="view-panel">
       
       <!-- HERO SECTION -->
-      <section class="relative bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900 dark:bg-navy-900 dark:from-navy-900 dark:to-navy-950 dark:text-white overflow-hidden py-16 lg:py-24 border-b border-slate-200 dark:border-navy-800 transition-colors">
-        <div class="absolute inset-0 opacity-25 dark:opacity-10 bg-[radial-gradient(#94A3B8_1px,transparent_1px)] dark:bg-[radial-gradient(#E0B65A_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      <section class="hero-ambient relative text-slate-900 dark:text-white overflow-hidden py-16 lg:py-24 border-b border-slate-200/80 dark:border-navy-800/80 transition-colors">
+        <div class="absolute inset-0 opacity-20 dark:opacity-10 bg-[radial-gradient(#94A3B8_1px,transparent_1px)] dark:bg-[radial-gradient(#DFB65C_1px,transparent_1px)] [background-size:28px_28px] pointer-events-none"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-50 dark:bg-navy-800/90 border border-gold-200 dark:border-navy-700 text-gold-700 dark:text-gold-400 text-xs font-semibold">
-                <span class="w-2 h-2 rounded-full bg-gold-500 animate-ping"></span>
-                In-House Printing & Direct B2B Supplier
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-navy-900/90 border border-gold-300/60 dark:border-gold-500/25 text-gold-700 dark:text-gold-300 type-eyebrow shadow-sm backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                In-House Printing &amp; Direct B2B Supplier
               </div>
-              <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white leading-tight">
-                Supplier Merchandise & Souvenir Perusahaan di Jakarta
+              <h1 tabindex="-1" class="view-heading font-heading type-display text-navy-950 dark:text-white outline-none">
+                Supplier Merchandise &amp; Souvenir <span class="gold-gradient-text">Perusahaan</span> di Bekasi &amp; Jakarta
               </h1>
-              <p class="text-slate-600 dark:text-slate-300 text-lg leading-relaxed max-w-2xl">
-                Dari produk sampai cetak logo, <span class="text-slate-900 dark:text-white font-semibold">satu tanggung jawab, satu invoice</span>. Didukung 6 mesin cetak in-house, proses QC satu per satu, dan garansi resmi 1 tahun untuk seluruh produk elektronik.
+              <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Dari produk sampai cetak logo, <span class="text-navy-900 dark:text-white font-semibold">satu tanggung jawab, satu invoice</span>. Didukung 6 mesin cetak in-house, proses QC satu per satu, dan garansi resmi 1 tahun untuk seluruh produk elektronik.
               </p>
-              <div class="flex flex-wrap items-center gap-4 pt-2">
-                <button onclick="showView('catalog')" class="px-6 py-3.5 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-navy-950 font-heading font-bold text-base shadow-lg shadow-gold-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="showView('catalog')" class="btn-gold-sheen px-6 py-3.5 rounded-xl text-navy-950 font-heading font-bold text-sm sm:text-base shadow-md flex items-center gap-2 group">
                   <span>Eksplorasi Katalog Produk</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
-                <button onclick="showView('seminar-kit')" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 dark:bg-navy-800 dark:hover:bg-navy-700 dark:text-white dark:border-navy-700 font-heading font-semibold text-base transition flex items-center gap-2 shadow-sm">
+                <button onclick="showView('seminar-kit')" class="px-6 py-3.5 rounded-xl bg-white/90 hover:bg-white text-navy-900 border border-slate-300/90 hover:border-gold-500/60 dark:bg-navy-900/80 dark:hover:bg-navy-800 dark:text-white dark:border-navy-700 font-heading font-semibold text-sm sm:text-base flex items-center gap-2 shadow-sm">
                   <span>Paket Seminar Kit</span>
                 </button>
               </div>
-              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-navy-800/80 text-slate-600 dark:text-slate-300">
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-navy-800/80 text-slate-600 dark:text-slate-300">
                 <div>
-                  <div class="font-heading font-bold text-xl text-gold-600 dark:text-gold-400">500+</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Mitra Reseller Aktif</div>
+                  <div class="font-heading font-extrabold text-xl sm:text-2xl text-gold-700 dark:text-gold-400 tabular-nums">500+</div>
+                  <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Mitra Reseller Aktif</div>
                 </div>
                 <div>
-                  <div class="font-heading font-bold text-xl text-gold-600 dark:text-gold-400">6 Mesin</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Cetak Logo In-House</div>
+                  <div class="font-heading font-extrabold text-xl sm:text-2xl text-gold-700 dark:text-gold-400 tabular-nums">6 Mesin</div>
+                  <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Cetak Logo In-House</div>
                 </div>
                 <div>
-                  <div class="font-heading font-bold text-xl text-gold-600 dark:text-gold-400">1 Tahun</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Garansi Elektronik</div>
+                  <div class="font-heading font-extrabold text-xl sm:text-2xl text-gold-700 dark:text-gold-400 tabular-nums">1 Tahun</div>
+                  <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Garansi Elektronik</div>
                 </div>
               </div>
             </div>
             
             <div class="lg:col-span-5 relative">
-              <div class="relative mx-auto max-w-md lg:max-w-none rounded-2xl bg-white dark:bg-navy-800 p-3 shadow-xl border border-slate-200 dark:border-navy-700">
-                <div class="rounded-xl bg-slate-50 dark:bg-navy-950 p-6 space-y-4 border border-slate-100 dark:border-transparent">
-                  <div class="flex items-center justify-between border-b border-slate-200 dark:border-navy-800 pb-3">
-                    <span class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Produk Populer Korporat</span>
-                    <span class="text-xs bg-gold-500/20 text-gold-700 dark:text-gold-400 font-bold px-2 py-0.5 rounded">MOQ Mulai 25-50 pcs</span>
+              <div class="relative mx-auto max-w-md lg:max-w-none rounded-2xl bg-white/90 dark:bg-navy-900/90 backdrop-blur-sm p-3 shadow-xl border border-slate-200/90 dark:border-navy-700/80">
+                <div class="rounded-xl bg-canvas dark:bg-navy-950 p-5 sm:p-6 space-y-4 border border-slate-200/60 dark:border-navy-800/60">
+                  <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-navy-800 pb-3">
+                    <span class="type-eyebrow text-slate-500 dark:text-slate-400">Produk Populer</span>
+                    <span class="text-[11px] bg-gold-100 dark:bg-gold-500/15 text-gold-800 dark:text-gold-300 font-bold px-2.5 py-0.5 rounded-md border border-gold-200/80 dark:border-gold-500/25 tabular-nums">MOQ 25–50 pcs</span>
                   </div>
                   <!-- Mini Featured Preview -->
                   <div class="space-y-3">
-                    <div class="flex items-center gap-3 p-2.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/60 hover:translate-x-1 hover:shadow-md transition-all duration-200 cursor-pointer shadow-sm group" onclick="openProductModal('LP-SPK-01')">
-                      <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=300&q=80" alt="Bluetooth Speaker Mini Metal" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-navy-700 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="flex items-center gap-3.5 p-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-gold-500/60 hover:translate-x-1 hover:shadow-md transition-all duration-200 cursor-pointer shadow-sm group" onclick="openProductModal('LP-SPK-01')">
+                      <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=300&q=80" alt="Bluetooth Speaker Mini Metal" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-navy-700 shadow-sm shrink-0 group-hover:scale-105 transition-transform duration-300">
                       <div class="flex-grow min-w-0">
-                        <div class="text-slate-900 dark:text-white text-sm font-bold truncate group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">Speaker Bluetooth Mini Metal Bass</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">SKU: LP-SPK-01 · Grafir Laser & UV</div>
+                        <div class="text-navy-900 dark:text-white text-sm font-heading font-bold truncate group-hover:text-gold-700 dark:group-hover:text-gold-400 transition">Speaker Bluetooth Mini Metal Bass</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">LP-SPK-01 · Grafir Laser &amp; UV</div>
                       </div>
-                      <span class="text-xs text-gold-600 dark:text-gold-400 font-semibold shrink-0">Lihat &rarr;</span>
+                      <span class="text-xs text-gold-700 dark:text-gold-400 font-heading font-semibold shrink-0 group-hover:translate-x-0.5 transition-transform">Lihat &rarr;</span>
                     </div>
 
-                    <div class="flex items-center gap-3 p-2.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/60 hover:translate-x-1 hover:shadow-md transition-all duration-200 cursor-pointer shadow-sm group" onclick="openProductModal('LP-PB100-01')">
-                      <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=300&q=80" alt="Powerbank Slim ABS" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-navy-700 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="flex items-center gap-3.5 p-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-gold-500/60 hover:translate-x-1 hover:shadow-md transition-all duration-200 cursor-pointer shadow-sm group" onclick="openProductModal('LP-PB100-01')">
+                      <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=300&q=80" alt="Powerbank Slim ABS" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-navy-700 shadow-sm shrink-0 group-hover:scale-105 transition-transform duration-300">
                       <div class="flex-grow min-w-0">
-                        <div class="text-slate-900 dark:text-white text-sm font-bold truncate group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">Powerbank 10.000mAh Slim ABS</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">SKU: LP-PB100-01 · Fast Charge 22.5W</div>
+                        <div class="text-navy-900 dark:text-white text-sm font-heading font-bold truncate group-hover:text-gold-700 dark:group-hover:text-gold-400 transition">Powerbank 10.000mAh Slim ABS</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">LP-PB100-01 · Fast Charge 22.5W</div>
                       </div>
-                      <span class="text-xs text-gold-600 dark:text-gold-400 font-semibold shrink-0">Lihat &rarr;</span>
+                      <span class="text-xs text-gold-700 dark:text-gold-400 font-heading font-semibold shrink-0 group-hover:translate-x-0.5 transition-transform">Lihat &rarr;</span>
                     </div>
 
-                    <div class="flex items-center gap-3 p-2.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/60 hover:translate-x-1 hover:shadow-md transition-all duration-200 cursor-pointer shadow-sm group" onclick="openProductModal('LP-TMB304-01')">
-                      <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=300&q=80" alt="Vacuum Flask Stainless SUS 304" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-navy-700 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="flex items-center gap-3.5 p-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-gold-500/60 hover:translate-x-1 hover:shadow-md transition-all duration-200 cursor-pointer shadow-sm group" onclick="openProductModal('LP-TMB304-01')">
+                      <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=300&q=80" alt="Vacuum Flask Stainless SUS 304" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-navy-700 shadow-sm shrink-0 group-hover:scale-105 transition-transform duration-300">
                       <div class="flex-grow min-w-0">
-                        <div class="text-slate-900 dark:text-white text-sm font-bold truncate group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">Vacuum Flask SUS 304 Zenith</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">SKU: LP-TMB304-01 · Tahan Suhu 12 Jam</div>
+                        <div class="text-navy-900 dark:text-white text-sm font-heading font-bold truncate group-hover:text-gold-700 dark:group-hover:text-gold-400 transition">Vacuum Flask SUS 304 Zenith</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">LP-TMB304-01 · Tahan Suhu 12 Jam</div>
                       </div>
-                      <span class="text-xs text-gold-600 dark:text-gold-400 font-semibold shrink-0">Lihat &rarr;</span>
+                      <span class="text-xs text-gold-700 dark:text-gold-400 font-heading font-semibold shrink-0 group-hover:translate-x-0.5 transition-transform">Lihat &rarr;</span>
                     </div>
                   </div>
-                  <div class="pt-2 text-center">
-                    <button onclick="showView('catalog')" class="text-xs text-slate-500 dark:text-slate-400 hover:text-gold-600 dark:hover:text-white underline font-medium">
+                  <div class="pt-1 text-center">
+                    <button onclick="showView('catalog')" class="text-xs text-slate-600 dark:text-slate-400 hover:text-gold-700 dark:hover:text-gold-400 font-heading font-semibold underline underline-offset-4">
                       Buka Semua 99+ Pilihan Produk di Katalog &rarr;
                     </button>
                   </div>
@@ -347,73 +568,129 @@
         </div>
       </section>
 
-      <!-- CLIENT SHOWCASE -->
-      <section class="py-10 bg-white dark:bg-navy-950 border-b border-slate-200 dark:border-navy-900 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-          <p class="text-xs font-heading font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-6">
-            Produk Kami, Nama Mereka — Dipercaya 500+ Reseller & Korporasi Terbaik Indonesia
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-75 grayscale hover:grayscale-0 transition-all font-heading font-bold text-slate-600 dark:text-slate-400 text-sm">
-            <span>Siloam Hospitals</span>
-            <span>Telkom Indonesia</span>
-            <span>Mayora Group</span>
-            <span>Astra International</span>
-            <span>Bank BRI</span>
-            <span>Bank Mandiri</span>
-            <span>Traveloka</span>
+      <!-- ELEGANT RUNNING TEXT (MARQUEE RIBBON) — CLIENTS & B2B TRUST -->
+      <section aria-label="Klien Korporat dan Keunggulan Liebe Pyrus" class="marquee-shell bg-white dark:bg-navy-900/80 border-b border-slate-200/80 dark:border-navy-800/80 py-6 transition-colors" id="trust-marquee">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <p class="type-eyebrow text-slate-500 dark:text-slate-400">
+              Dipercaya 500+ Reseller &amp; Korporasi Terbaik Indonesia
+            </p>
+            <button type="button" id="marquee-toggle-btn" onclick="toggleMarquee()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-[11px] font-heading font-semibold text-slate-600 dark:text-slate-300 hover:border-gold-500/60 hover:text-navy-900 dark:hover:text-gold-400 shrink-0">
+              <span id="marquee-toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
+              <span id="marquee-toggle-label">Jeda</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="marquee-mask overflow-hidden">
+          <div class="marquee-track items-center text-sm font-heading font-semibold tracking-wide text-navy-900/80 dark:text-slate-200/90">
+            <!-- Primary Track -->
+            <div class="flex items-center shrink-0 gap-8 pr-8">
+              <span>Siloam Hospitals</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span>Telkom Indonesia</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">6 Mesin Cetak In-House</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span>Mayora Group</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span>Astra International</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">QC Fisik 1-per-1</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span>Bank BRI</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span>Bank Mandiri</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">Garansi Elektronik 12 Bulan</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span>Traveloka</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">Blind Dropship Reseller</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">Gratis Mockup Digital</span>
+              <span class="text-gold-500 text-[10px]" aria-hidden="true">&#9670;</span>
+            </div>
+            <!-- Seamless Duplicate Track -->
+            <div class="marquee-duplicate flex items-center shrink-0 gap-8 pr-8" aria-hidden="true">
+              <span>Siloam Hospitals</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span>Telkom Indonesia</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">6 Mesin Cetak In-House</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span>Mayora Group</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span>Astra International</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">QC Fisik 1-per-1</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span>Bank BRI</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span>Bank Mandiri</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">Garansi Elektronik 12 Bulan</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span>Traveloka</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">Blind Dropship Reseller</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+              <span class="text-gold-700 dark:text-gold-400">Gratis Mockup Digital</span>
+              <span class="text-gold-500 text-[10px]">&#9670;</span>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- WHY CHOOSE LIEBE PYRUS (4 VALUE PILLARS) -->
-      <section class="py-16 lg:py-20 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-white border-b border-slate-200 dark:border-navy-900 transition-colors">
+      <section class="py-16 lg:py-20 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-navy-900 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <h2 class="text-gold-600 dark:text-gold-400 font-heading font-bold text-sm tracking-widest uppercase">Standar Kemitraan B2B</h2>
-            <h3 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">
-              Mengapa Reseller & Korporasi Memilih Liebe Pyrus?
+          <div class="reveal text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <h2 class="type-eyebrow text-gold-700 dark:text-gold-400">Standar Kemitraan B2B</h2>
+            <h3 class="font-heading type-h2 text-navy-950 dark:text-white">
+              Mengapa Reseller &amp; Korporasi Memilih Liebe Pyrus?
             </h3>
-            <p class="text-slate-600 dark:text-slate-300 text-base">
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Kami bantu Anda memenangkan tender dan menjaga reputasi bukan dengan janji murah, tetapi dengan kualitas fisik yang bisa diuji langsung.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="card-hover bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm">
-              <div class="w-12 h-12 rounded-lg bg-gold-500/10 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm" style="--reveal-delay: 0ms;">
+              <div class="w-12 h-12 rounded-xl bg-gold-100/90 dark:bg-gold-500/10 text-gold-700 dark:text-gold-400 border border-gold-200/60 dark:border-gold-500/20 flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
               </div>
-              <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Reputasi Anda Aman</h4>
+              <h4 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Reputasi Anda Aman</h4>
               <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                 Setiap produk diperiksa satu per satu melalui 4 tahap QC. Jika ada cacat cetak atau fisik, itu tanggung jawab penuh kami, bukan Anda.
               </p>
             </div>
 
-            <div class="card-hover bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm">
-              <div class="w-12 h-12 rounded-lg bg-gold-500/10 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm" style="--reveal-delay: 70ms;">
+              <div class="w-12 h-12 rounded-xl bg-gold-100/90 dark:bg-gold-500/10 text-gold-700 dark:text-gold-400 border border-gold-200/60 dark:border-gold-500/20 flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
               </div>
-              <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">6 Mesin In-House</h4>
+              <h4 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">6 Mesin In-House</h4>
               <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                 UV flatbed, laser engraving, sablon, hot stamping, dan DTF di bawah satu atap workshop. Tidak perlu koordinasi banyak vendor, satu invoice rapi.
               </p>
             </div>
 
-            <div class="card-hover bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm">
-              <div class="w-12 h-12 rounded-lg bg-gold-500/10 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm" style="--reveal-delay: 140ms;">
+              <div class="w-12 h-12 rounded-xl bg-gold-100/90 dark:bg-gold-500/10 text-gold-700 dark:text-gold-400 border border-gold-200/60 dark:border-gold-500/20 flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
               </div>
-              <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Garansi 1 Tahun Resmi</h4>
+              <h4 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Garansi 1 Tahun Resmi</h4>
               <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                Seluruh produk elektronik (powerbank, TWS, adapter, flashdisk) dilindungi garansi 12 bulan. Klien komplain? Hubungi kami langsung untuk ganti unit.
+                Seluruh produk elektronik (powerbank, TWS, speaker, flashdisk) dilindungi garansi 12 bulan. Klien komplain? Hubungi kami langsung untuk ganti unit.
               </p>
             </div>
 
-            <div class="card-hover bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm">
-              <div class="w-12 h-12 rounded-lg bg-gold-500/10 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 rounded-xl p-6 space-y-4 hover:border-gold-500/50 shadow-sm" style="--reveal-delay: 210ms;">
+              <div class="w-12 h-12 rounded-xl bg-gold-100/90 dark:bg-gold-500/10 text-gold-700 dark:text-gold-400 border border-gold-200/60 dark:border-gold-500/20 flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
               </div>
-              <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Blind Dropship Reseller</h4>
+              <h4 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Blind Dropship Reseller</h4>
               <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                 Kami bisa mengirimkan pesanan langsung ke tangan klien akhir menggunakan label pengirim atas nama perusahaan/reseller Anda secara rahasia.
               </p>
@@ -423,106 +700,107 @@
       </section>
 
       <!-- 4 MAIN CATEGORIES -->
-      <section class="py-16 bg-white dark:bg-navy-900/40 transition-colors">
+      <section class="py-16 lg:py-20 bg-white dark:bg-navy-900/40 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
-            <div>
-              <h2 class="text-gold-600 dark:text-gold-400 font-heading font-bold text-sm tracking-wider uppercase">Pilihan Kategori</h2>
-              <h3 class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white">Kategori Produk Utama</h3>
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-10 gap-3">
+            <div class="space-y-1.5">
+              <h2 class="type-eyebrow text-gold-700 dark:text-gold-400">Pilihan Kategori</h2>
+              <h3 class="font-heading type-h2 text-navy-950 dark:text-white">Kategori Produk Utama</h3>
             </div>
-            <button onclick="showView('catalog')" class="mt-4 md:mt-0 font-heading font-semibold text-gold-600 hover:text-gold-700 dark:text-gold-400 dark:hover:text-gold-300 flex items-center gap-1 text-sm">
-              <span>Buka Katalog Lengkap 3-Layer</span> &rarr;
+            <button onclick="showView('catalog')" class="font-heading font-semibold text-gold-700 hover:text-gold-800 dark:text-gold-400 dark:hover:text-gold-300 flex items-center gap-1.5 text-sm group">
+              <span>Buka Katalog Lengkap 3-Layer</span>
+              <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Gadget -->
-            <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" onclick="filterByMainCategory('gadget')">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" style="--reveal-delay: 0ms;" onclick="filterByMainCategory('gadget')">
               <div class="h-48 relative p-6 flex flex-col justify-end text-white overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80" alt="Gadget & Speaker" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent"></div>
+                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80" alt="Gadget & Speaker" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
                 <div class="relative z-10">
-                  <div class="inline-block text-[11px] bg-gold-500/25 border border-gold-400/40 text-gold-300 font-bold px-2 py-0.5 rounded mb-2">Garansi 1 Thn</div>
-                  <div class="font-heading font-extrabold text-2xl text-white">GADGET</div>
-                  <p class="text-xs text-slate-200 font-medium">Speaker, Powerbank, TWS, USB Drive</p>
+                  <div class="inline-block text-[11px] bg-gold-500/20 border border-gold-400/40 text-gold-200 font-semibold px-2.5 py-0.5 rounded mb-2">Garansi 1 Thn</div>
+                  <div class="font-heading font-extrabold text-xl tracking-wide text-white">GADGET</div>
+                  <p class="text-xs text-slate-200">Speaker, Powerbank, TWS, USB Drive</p>
                 </div>
               </div>
-              <div class="p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              <div class="p-4 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Speaker</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Powerbank</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">TWS Earphone</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Speaker</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Powerbank</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">TWS Earphone</span>
                 </div>
-                <div class="pt-2 text-gold-600 dark:text-gold-400 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <div class="pt-1 text-gold-700 dark:text-gold-400 font-heading font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Lihat Koleksi Gadget &rarr;
                 </div>
               </div>
             </div>
 
             <!-- Tumbler -->
-            <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" onclick="filterByMainCategory('tumbler')">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" style="--reveal-delay: 70ms;" onclick="filterByMainCategory('tumbler')">
               <div class="h-48 relative p-6 flex flex-col justify-end text-white overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80" alt="Tumbler & Botol" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent"></div>
+                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80" alt="Tumbler & Botol" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
                 <div class="relative z-10">
-                  <div class="inline-block text-[11px] bg-gold-500/25 border border-gold-400/40 text-gold-300 font-bold px-2 py-0.5 rounded mb-2">SUS 304 Lab Test</div>
-                  <div class="font-heading font-extrabold text-2xl text-white">TUMBLER</div>
-                  <p class="text-xs text-slate-200 font-medium">Vacuum Flask, Coffee Cup, Macaron</p>
+                  <div class="inline-block text-[11px] bg-gold-500/20 border border-gold-400/40 text-gold-200 font-semibold px-2.5 py-0.5 rounded mb-2">SUS 304 Lab Test</div>
+                  <div class="font-heading font-extrabold text-xl tracking-wide text-white">TUMBLER</div>
+                  <p class="text-xs text-slate-200">Vacuum Flask, Coffee Cup, Macaron</p>
                 </div>
               </div>
-              <div class="p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              <div class="p-4 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Stainless 304</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Coffee Mug</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Tahan 12 Jam</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Stainless 304</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Coffee Mug</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Tahan 12 Jam</span>
                 </div>
-                <div class="pt-2 text-gold-600 dark:text-gold-400 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <div class="pt-1 text-gold-700 dark:text-gold-400 font-heading font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Lihat Koleksi Tumbler &rarr;
                 </div>
               </div>
             </div>
 
             <!-- Stationery -->
-            <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" onclick="filterByMainCategory('stationery')">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" style="--reveal-delay: 140ms;" onclick="filterByMainCategory('stationery')">
               <div class="h-48 relative p-6 flex flex-col justify-end text-white overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Stationery & Agenda" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent"></div>
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Stationery & Agenda" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
                 <div class="relative z-10">
-                  <div class="inline-block text-[11px] bg-gold-500/25 border border-gold-400/40 text-gold-300 font-bold px-2 py-0.5 rounded mb-2">Hot Stamp & Foil</div>
-                  <div class="font-heading font-extrabold text-2xl text-white">STATIONERY</div>
-                  <p class="text-xs text-slate-200 font-medium">Agenda PU Leather, Pulpen Metal</p>
+                  <div class="inline-block text-[11px] bg-gold-500/20 border border-gold-400/40 text-gold-200 font-semibold px-2.5 py-0.5 rounded mb-2">Hot Stamp &amp; Foil</div>
+                  <div class="font-heading font-extrabold text-xl tracking-wide text-white">STATIONERY</div>
+                  <p class="text-xs text-slate-200">Agenda PU Leather, Pulpen Metal</p>
                 </div>
               </div>
-              <div class="p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              <div class="p-4 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Hardcover PU</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Pulpen Metal</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Gift Set</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Hardcover PU</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Pulpen Metal</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Gift Set</span>
                 </div>
-                <div class="pt-2 text-gold-600 dark:text-gold-400 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <div class="pt-1 text-gold-700 dark:text-gold-400 font-heading font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Lihat Koleksi Stationery &rarr;
                 </div>
               </div>
             </div>
 
             <!-- Payung -->
-            <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" onclick="filterByMainCategory('payung')">
+            <div class="reveal card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 overflow-hidden shadow-sm hover:border-gold-500/50 group cursor-pointer" style="--reveal-delay: 210ms;" onclick="filterByMainCategory('payung')">
               <div class="h-48 relative p-6 flex flex-col justify-end text-white overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?auto=format&fit=crop&w=600&q=80" alt="Payung Promosi" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent"></div>
+                <img src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?auto=format&fit=crop&w=600&q=80" alt="Payung Promosi" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
                 <div class="relative z-10">
-                  <div class="inline-block text-[11px] bg-gold-500/25 border border-gold-400/40 text-gold-300 font-bold px-2 py-0.5 rounded mb-2">Anti-UV UPF 50+</div>
-                  <div class="font-heading font-extrabold text-2xl text-white">PAYUNG</div>
-                  <p class="text-xs text-slate-200 font-medium">Lipat 3 Otomatis, Golf 30 Inch</p>
+                  <div class="inline-block text-[11px] bg-gold-500/20 border border-gold-400/40 text-gold-200 font-semibold px-2.5 py-0.5 rounded mb-2">Anti-UV UPF 50+</div>
+                  <div class="font-heading font-extrabold text-xl tracking-wide text-white">PAYUNG</div>
+                  <p class="text-xs text-slate-200">Lipat 3 Otomatis, Golf 30 Inch</p>
                 </div>
               </div>
-              <div class="p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              <div class="p-4 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Otomatis Lipat 3</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Golf 30 Inch</span>
-                  <span class="bg-slate-100 dark:bg-navy-800 px-2 py-0.5 rounded">Fiber Windproof</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Otomatis Lipat 3</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Golf 30 Inch</span>
+                  <span class="bg-canvas dark:bg-navy-800 border border-slate-200/70 dark:border-navy-700 px-2 py-0.5 rounded">Fiber Windproof</span>
                 </div>
-                <div class="pt-2 text-gold-600 dark:text-gold-400 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <div class="pt-1 text-gold-700 dark:text-gold-400 font-heading font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Lihat Koleksi Payung &rarr;
                 </div>
               </div>
@@ -532,64 +810,64 @@
       </section>
 
       <!-- 5-STEP WORKFLOW -->
-      <section class="py-16 bg-slate-50 dark:bg-navy-950 border-t border-slate-200 dark:border-navy-800 transition-colors">
+      <section class="py-16 lg:py-20 bg-canvas dark:bg-navy-950 border-t border-slate-200/80 dark:border-navy-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-12">
-            <h2 class="text-gold-600 dark:text-gold-400 font-heading font-bold text-xs uppercase tracking-widest">Alur Pengerjaan Mudah</h2>
-            <h3 class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white">Cara Kerja Liebe Pyrus</h3>
+          <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-2">
+            <h2 class="type-eyebrow text-gold-700 dark:text-gold-400">Alur Pengerjaan Mudah</h2>
+            <h3 class="font-heading type-h2 text-navy-950 dark:text-white">Cara Kerja Liebe Pyrus</h3>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-6 text-center">
-            <div class="card-hover p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 space-y-2 shadow-sm">
-              <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-heading font-bold mx-auto flex items-center justify-center text-sm">01</div>
-              <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Pilih Produk</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Pilih produk dari katalog kami sesuai budget & spesifikasi acara.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5 text-center">
+            <div class="reveal card-hover p-5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 space-y-2.5 shadow-sm" style="--reveal-delay: 0ms;">
+              <div class="w-10 h-10 rounded-full bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold mx-auto flex items-center justify-center text-sm tabular-nums">01</div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Pilih Produk</h4>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Pilih produk dari katalog kami sesuai budget &amp; spesifikasi acara.</p>
             </div>
 
-            <div class="card-hover p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 space-y-2 shadow-sm">
-              <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-heading font-bold mx-auto flex items-center justify-center text-sm">02</div>
-              <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Mockup Digital</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Kirim file logo. Kami siapkan simulasi visual tata letak secara gratis.</p>
+            <div class="reveal card-hover p-5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 space-y-2.5 shadow-sm" style="--reveal-delay: 60ms;">
+              <div class="w-10 h-10 rounded-full bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold mx-auto flex items-center justify-center text-sm tabular-nums">02</div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Mockup Digital</h4>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Kirim file logo. Kami siapkan simulasi visual tata letak secara gratis.</p>
             </div>
 
-            <div class="card-hover p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 space-y-2 shadow-sm">
-              <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-heading font-bold mx-auto flex items-center justify-center text-sm">03</div>
-              <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Sample & Approval</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Persetujuan sample fisik cetak sebelum produksi massal dimulai.</p>
+            <div class="reveal card-hover p-5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 space-y-2.5 shadow-sm" style="--reveal-delay: 120ms;">
+              <div class="w-10 h-10 rounded-full bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold mx-auto flex items-center justify-center text-sm tabular-nums">03</div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Sample &amp; Approval</h4>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Persetujuan sample fisik cetak sebelum produksi massal dimulai.</p>
             </div>
 
-            <div class="card-hover p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 space-y-2 shadow-sm">
-              <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-heading font-bold mx-auto flex items-center justify-center text-sm">04</div>
-              <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Produksi & QC</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Pencetakan logo in-house dilanjutkan QC teliti satu per satu.</p>
+            <div class="reveal card-hover p-5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 space-y-2.5 shadow-sm" style="--reveal-delay: 180ms;">
+              <div class="w-10 h-10 rounded-full bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold mx-auto flex items-center justify-center text-sm tabular-nums">04</div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Produksi &amp; QC</h4>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Pencetakan logo in-house dilanjutkan QC teliti satu per satu.</p>
             </div>
 
-            <div class="card-hover p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 space-y-2 shadow-sm">
-              <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-heading font-bold mx-auto flex items-center justify-center text-sm">05</div>
-              <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Kirim Tepat Waktu</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Pengiriman aman ke seluruh Indonesia, siap opsi blind dropship.</p>
+            <div class="reveal card-hover p-5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 space-y-2.5 shadow-sm sm:col-span-2 md:col-span-1" style="--reveal-delay: 240ms;">
+              <div class="w-10 h-10 rounded-full bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold mx-auto flex items-center justify-center text-sm tabular-nums">05</div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Kirim Tepat Waktu</h4>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Pengiriman aman ke seluruh Indonesia, siap opsi blind dropship.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- CTA BANNER -->
-      <section class="py-16 bg-navy-950 text-white border-t border-navy-800">
-        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs uppercase tracking-widest">
-            Kemitraan B2B & Reseller
+      <section class="cta-ambient py-16 lg:py-20 text-white border-t border-navy-800">
+        <div class="reveal max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 type-eyebrow">
+            Kemitraan B2B &amp; Reseller
           </span>
-          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl">
+          <h2 class="font-heading type-h2 text-white">
             Siap Menghadirkan Merchandise Korporat Terbaik?
           </h2>
-          <p class="text-slate-300 text-base max-w-2xl mx-auto">
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             Konsultasikan ide produk, jumlah pesanan, dan teknik cetak logo dengan tim spesialis Liebe Pyrus. Respon cepat, konsultasi 100% gratis.
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button onclick="showView('catalog')" class="px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-heading font-bold text-sm transition shadow-lg">
+          <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <button onclick="showView('catalog')" class="btn-gold-sheen px-6 py-3.5 rounded-xl text-navy-950 font-heading font-bold text-sm shadow-lg">
               Eksplorasi Katalog Produk
             </button>
-            <a href="https://wa.me/6289677366058?text=Halo%20Liebe%20Pyrus%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20merchandise%20perusahaan." target="_blank" class="px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-semibold text-sm transition flex items-center gap-2 shadow-lg">
+            <a href="https://wa.me/6289677366058?text=Halo%20Agung%20Hiday%20(Liebe%20Pyrus)%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kebutuhan%20merchandise%20perusahaan." target="_blank" class="px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-heading font-semibold text-sm flex items-center gap-2 shadow-lg">
               <span>Konsultasi Cepat via WhatsApp</span>
             </a>
           </div>
@@ -601,14 +879,15 @@
     <!-- ========================================== -->
     <!-- VIEW: KATALOG PRODUK 3-LAYER               -->
     <!-- ========================================== -->
-    <div id="view-catalog" class="view-panel hidden py-10 bg-slate-50 dark:bg-navy-950 transition-colors">
+    <div id="view-catalog" class="view-panel hidden py-10 bg-canvas dark:bg-navy-950 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         <!-- Catalog Header -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200 dark:border-navy-800 shadow-sm transition-colors">
-          <div class="max-w-3xl space-y-3">
-            <span class="text-xs uppercase tracking-widest text-gold-600 dark:text-gold-400 font-bold">Katalog Resmi Liebe Pyrus</span>
-            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">Katalog Merchandise & Souvenir B2B</h1>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200/90 dark:border-navy-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-navy-800"></div>
+          <div class="max-w-3xl space-y-2.5">
+            <span class="type-eyebrow text-gold-700 dark:text-gold-400">Katalog Resmi Liebe Pyrus</span>
+            <h1 tabindex="-1" class="view-heading font-heading type-h1 text-navy-950 dark:text-white outline-none">Katalog Merchandise &amp; Souvenir B2B</h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Pilih produk dari ratusan pilihan suvenir kantor dan barang promosi berstandar korporat. Seluruh produk siap custom logo in-house.
             </p>
@@ -616,10 +895,10 @@
         </div>
 
         <!-- LAYER 1: FILTER KATEGORI UTAMA -->
-        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 p-4 shadow-sm space-y-4 transition-colors">
+        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 p-4 sm:p-5 shadow-sm space-y-4 transition-colors">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Layer 1: Kategori Utama</span>
-            <button onclick="resetAllCatalogFilters()" class="text-xs text-gold-600 hover:text-gold-700 dark:text-gold-400 dark:hover:text-gold-300 font-bold flex items-center gap-1">
+            <span class="type-eyebrow text-slate-500 dark:text-slate-400">Layer 1: Kategori Utama</span>
+            <button onclick="resetAllCatalogFilters()" class="text-xs text-gold-700 hover:text-gold-800 dark:text-gold-400 dark:hover:text-gold-300 font-heading font-bold flex items-center gap-1">
               <span>Reset Semua Filter</span>
             </button>
           </div>
@@ -627,24 +906,24 @@
             <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-bold transition bg-navy-900 text-white shadow dark:bg-gold-500 dark:text-navy-950">
               Semua Kategori (99+)
             </button>
-            <button onclick="setCategoryFilter('gadget')" data-cat="gadget" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
+            <button onclick="setCategoryFilter('gadget')" data-cat="gadget" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-canvas text-slate-700 hover:bg-slate-200/80 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
               Gadget Elektronik
             </button>
-            <button onclick="setCategoryFilter('tumbler')" data-cat="tumbler" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
+            <button onclick="setCategoryFilter('tumbler')" data-cat="tumbler" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-canvas text-slate-700 hover:bg-slate-200/80 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
               Tumbler SUS 304
             </button>
-            <button onclick="setCategoryFilter('stationery')" data-cat="stationery" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
-              Stationery & Agenda
+            <button onclick="setCategoryFilter('stationery')" data-cat="stationery" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-canvas text-slate-700 hover:bg-slate-200/80 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
+              Stationery &amp; Agenda
             </button>
-            <button onclick="setCategoryFilter('payung')" data-cat="payung" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
+            <button onclick="setCategoryFilter('payung')" data-cat="payung" class="cat-tab-btn px-4 py-2 rounded-full text-xs font-heading font-semibold transition bg-canvas text-slate-700 hover:bg-slate-200/80 dark:bg-navy-800 dark:text-slate-300 dark:hover:bg-navy-700">
               Payung Promosi
             </button>
           </div>
         </div>
 
         <!-- LAYER 2: CHIP SUBKATEGORI DINAMIS -->
-        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 p-4 shadow-sm space-y-3 transition-colors">
-          <div class="text-xs font-heading font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 p-4 sm:p-5 shadow-sm space-y-3 transition-colors">
+          <div class="type-eyebrow text-slate-500 dark:text-slate-400">
             Layer 2: Pilih Subkategori
           </div>
           <div class="flex flex-wrap gap-2" id="catalog-subcategories">
@@ -653,20 +932,20 @@
         </div>
 
         <!-- LAYER 3: ATRIBUT SPESIFIK & PENCARIAN -->
-        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 p-4 shadow-sm space-y-4 transition-colors">
+        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 p-4 sm:p-5 shadow-sm space-y-4 transition-colors">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="text-xs font-heading font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div class="type-eyebrow text-slate-500 dark:text-slate-400">
               Layer 3: Filter Atribut Teknis
             </div>
             <!-- Search bar with clear button -->
             <div class="relative w-full sm:w-80">
-              <input type="text" id="catalog-search-input" oninput="handleCatalogSearch(this.value)" placeholder="Cari nama atau kode SKU LP-..." class="w-full pl-9 pr-9 py-2 text-xs rounded-lg border border-slate-300 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-slate-50 dark:bg-navy-950 text-slate-800 dark:text-slate-100">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-              <button id="search-clear-btn" onclick="clearCatalogSearch()" class="hidden absolute right-3 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold">&times;</button>
+              <input type="text" id="catalog-search-input" oninput="handleCatalogSearch(this.value)" placeholder="Cari nama atau kode SKU LP-..." class="w-full pl-9 pr-9 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-canvas dark:bg-navy-950 text-slate-800 dark:text-slate-100">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              <button id="search-clear-btn" onclick="clearCatalogSearch()" aria-label="Hapus Pencarian" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-base font-bold">&times;</button>
             </div>
           </div>
 
-          <div id="layer3-container" class="p-3 bg-slate-50 dark:bg-navy-950/70 rounded-lg border border-slate-200 dark:border-navy-800 text-xs text-slate-500 dark:text-slate-400">
+          <div id="layer3-container" class="p-3.5 bg-canvas dark:bg-navy-950/70 rounded-lg border border-slate-200/80 dark:border-navy-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             <p id="layer3-placeholder">Pilih salah satu subkategori di Layer 2 di atas untuk mengaktifkan filter spesifikasi teknis (Kapasitas mAh, Material Stainless 304, dll.).</p>
             <div id="layer3-attributes" class="hidden flex flex-wrap gap-2 items-center"></div>
           </div>
@@ -675,15 +954,15 @@
           <div id="active-filters-bar" class="hidden pt-2 border-t border-slate-100 dark:border-navy-800 flex items-center gap-2 flex-wrap text-xs">
             <span class="text-slate-500 dark:text-slate-400 font-semibold">Filter Aktif:</span>
             <div id="active-chips-list" class="flex flex-wrap gap-1.5"></div>
-            <button onclick="resetAllCatalogFilters()" class="text-red-600 hover:underline font-semibold ml-2">Reset</button>
+            <button onclick="resetAllCatalogFilters()" class="text-gold-700 dark:text-gold-400 hover:underline font-heading font-semibold ml-2">Reset</button>
           </div>
         </div>
 
         <!-- PRODUCT GRID & RESULT COUNT -->
         <div class="space-y-4">
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium px-1">
-            <span id="catalog-count-text">Menampilkan 24 produk</span>
-            <span class="text-slate-400 dark:text-slate-500">Harga final B2B disesuaikan dengan kuantiti & teknik cetak</span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium px-1">
+            <span id="catalog-count-text" class="tabular-nums">Menampilkan 11 produk</span>
+            <span class="text-xs text-slate-400 dark:text-slate-500">Harga final B2B disesuaikan dengan kuantiti &amp; teknik cetak</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="catalog-product-grid">
@@ -697,34 +976,35 @@
     <!-- ========================================== -->
     <!-- VIEW: SEMINAR KIT FINDER                   -->
     <!-- ========================================== -->
-    <div id="view-seminar-kit" class="view-panel hidden py-10 bg-slate-50 dark:bg-navy-950 transition-colors">
+    <div id="view-seminar-kit" class="view-panel hidden py-10 bg-canvas dark:bg-navy-950 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200 dark:border-navy-800 shadow-sm transition-colors">
-          <div class="max-w-3xl space-y-3">
-            <span class="text-xs uppercase tracking-widest text-gold-600 dark:text-gold-400 font-bold">Interactive Event Kit Finder</span>
-            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">Paket Seminar Kit & Corporate Gift Box</h1>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200/90 dark:border-navy-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-navy-800"></div>
+          <div class="max-w-3xl space-y-2.5">
+            <span class="type-eyebrow text-gold-700 dark:text-gold-400">Interactive Event Kit Finder</span>
+            <h1 tabindex="-1" class="view-heading font-heading type-h1 text-navy-950 dark:text-white outline-none">Paket Seminar Kit &amp; Corporate Gift Box</h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Cari paket seminar kit sesuai plafon anggaran per peserta, jumlah isi item, jenis acara, dan jenis packaging. Siap cetak logo instansi & gratis digital proof.
+              Cari paket seminar kit sesuai plafon anggaran per peserta, jumlah isi item, jenis acara, dan jenis packaging. Siap cetak logo instansi &amp; gratis digital proof.
             </p>
           </div>
         </div>
 
         <!-- 4-DIMENSION FILTER TOOL -->
-        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 p-6 shadow-sm space-y-6 transition-colors">
+        <div class="bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 p-6 shadow-sm space-y-6 transition-colors">
           <div class="flex items-center justify-between">
-            <h2 class="font-heading font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 class="font-heading font-bold text-base text-navy-950 dark:text-white flex items-center gap-2">
               <svg class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
               Filter 4 Dimensi Paket Seminar Kit
             </h2>
-            <button onclick="resetSeminarKitFilters()" class="text-xs text-gold-600 dark:text-gold-400 hover:underline font-bold">Reset Pilihan</button>
+            <button onclick="resetSeminarKitFilters()" class="text-xs text-gold-700 dark:text-gold-400 hover:underline font-heading font-bold">Reset Pilihan</button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- 1. Budget -->
             <div class="space-y-2">
-              <label class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">1. Budget / Peserta</label>
-              <select id="filter-kit-budget" onchange="renderSeminarKits()" class="w-full text-xs font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-slate-50 dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
+              <label for="filter-kit-budget" class="block type-eyebrow text-slate-600 dark:text-slate-300">1. Budget / Peserta</label>
+              <select id="filter-kit-budget" onchange="renderSeminarKits()" class="w-full text-sm font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-canvas dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
                 <option value="all">Semua Budget</option>
                 <option value="lt_50k">&lt; Rp 50.000 / kit</option>
                 <option value="50k_100k">Rp 50.000 – Rp 100.000</option>
@@ -735,8 +1015,8 @@
 
             <!-- 2. Jumlah Item -->
             <div class="space-y-2">
-              <label class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">2. Jumlah Item</label>
-              <select id="filter-kit-items" onchange="renderSeminarKits()" class="w-full text-xs font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-slate-50 dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
+              <label for="filter-kit-items" class="block type-eyebrow text-slate-600 dark:text-slate-300">2. Jumlah Item</label>
+              <select id="filter-kit-items" onchange="renderSeminarKits()" class="w-full text-sm font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-canvas dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
                 <option value="all">Semua Jumlah Item</option>
                 <option value="3">3 Item</option>
                 <option value="4">4 Item</option>
@@ -746,10 +1026,10 @@
 
             <!-- 3. Jenis Acara -->
             <div class="space-y-2">
-              <label class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">3. Jenis Acara</label>
-              <select id="filter-kit-event" onchange="renderSeminarKits()" class="w-full text-xs font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-slate-50 dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
+              <label for="filter-kit-event" class="block type-eyebrow text-slate-600 dark:text-slate-300">3. Jenis Acara</label>
+              <select id="filter-kit-event" onchange="renderSeminarKits()" class="w-full text-sm font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-canvas dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
                 <option value="all">Semua Acara</option>
-                <option value="Seminar">Seminar & Konferensi</option>
+                <option value="Seminar">Seminar &amp; Konferensi</option>
                 <option value="Workshop">Workshop / Pelatihan</option>
                 <option value="Diklat">Diklat Instansi</option>
                 <option value="Onboarding">Onboarding Karyawan VIP</option>
@@ -758,8 +1038,8 @@
 
             <!-- 4. Packaging -->
             <div class="space-y-2">
-              <label class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">4. Kemasan / Packaging</label>
-              <select id="filter-kit-pack" onchange="renderSeminarKits()" class="w-full text-xs font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-slate-50 dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
+              <label for="filter-kit-pack" class="block type-eyebrow text-slate-600 dark:text-slate-300">4. Kemasan / Packaging</label>
+              <select id="filter-kit-pack" onchange="renderSeminarKits()" class="w-full text-sm font-medium rounded-lg border border-slate-300 dark:border-navy-700 p-2.5 bg-canvas dark:bg-navy-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-gold-500">
                 <option value="all">Semua Kemasan</option>
                 <option value="Paper Bag">Paper Bag Premium</option>
                 <option value="Tote Bag">Spunbond / Blacu Tote Bag</option>
@@ -780,13 +1060,14 @@
     <!-- ========================================== -->
     <!-- VIEW: LAYANAN CETAK 6 MESIN               -->
     <!-- ========================================== -->
-    <div id="view-services" class="view-panel hidden py-10 bg-slate-50 dark:bg-navy-950 transition-colors">
+    <div id="view-services" class="view-panel hidden py-10 bg-canvas dark:bg-navy-950 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200 dark:border-navy-800 shadow-sm transition-colors">
-          <div class="max-w-3xl space-y-3">
-            <span class="text-xs uppercase tracking-widest text-gold-600 dark:text-gold-400 font-bold">Fasilitas Produksi In-House</span>
-            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">6 Mesin & Teknik Cetak Logo Profesional</h1>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200/90 dark:border-navy-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-navy-800"></div>
+          <div class="max-w-3xl space-y-2.5">
+            <span class="type-eyebrow text-gold-700 dark:text-gold-400">Fasilitas Produksi In-House</span>
+            <h1 tabindex="-1" class="view-heading font-heading type-h1 text-navy-950 dark:text-white outline-none">6 Mesin &amp; Teknik Cetak Logo Profesional</h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Cukup kirim file logo Anda (AI/EPS/PDF/PNG). Seluruh proses produksi kami tangani langsung dengan 6 mesin cetak in-house untuk memastikan ketajaman warna dan daya tahan logo.
             </p>
@@ -795,67 +1076,67 @@
 
         <!-- 6 Techniques Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-bold flex items-center justify-center text-xs">UV</div>
-            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">UV Digital Printing</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Full color, gradasi tajam, detail mikroskopis tahan lama.</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Powerbank ABS, Tumbler Flat, Notebook Hardcover.</p>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2">Mesin: Mimaki UJF-6042MkII Flatbed UV</div>
+          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold flex items-center justify-center text-xs">UV</div>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">UV Digital Printing</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Full color, gradasi tajam, detail mikroskopis tahan lama.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Powerbank ABS, Tumbler Flat, Notebook Hardcover.</p>
+            <div class="text-xs text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2.5">Mesin: Mimaki UJF-6042MkII Flatbed UV</div>
           </div>
 
-          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-bold flex items-center justify-center text-xs">LSR</div>
-            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Laser Engraving (Grafir)</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Hasil ukiran elegan permanen, anti-luntur selamanya.</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Tumbler Stainless Steel SUS 304, Pulpen Metal, Kayu.</p>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2">Mesin: GCC LaserPro Spirit Fiber Laser</div>
+          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold flex items-center justify-center text-xs">LSR</div>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Laser Engraving (Grafir)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Hasil ukiran elegan permanen, anti-luntur selamanya.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Tumbler Stainless Steel SUS 304, Pulpen Metal, Kayu.</p>
+            <div class="text-xs text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2.5">Mesin: GCC LaserPro Spirit Fiber Laser</div>
           </div>
 
-          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-bold flex items-center justify-center text-xs">HOT</div>
-            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Hot Stamping (Foil / Emboss)</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Efek mewah warna emas, perak, atau blind deboss cekung.</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Agenda Kulit PU, Hardcover Notebook, Gift Box.</p>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2">Mesin: Kluge EHG-300 Foil Stamper</div>
+          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold flex items-center justify-center text-xs">HOT</div>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Hot Stamping (Foil / Emboss)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Efek mewah warna emas, perak, atau blind deboss cekung.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Agenda Kulit PU, Hardcover Notebook, Gift Box.</p>
+            <div class="text-xs text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2.5">Mesin: Kluge EHG-300 Foil Stamper</div>
           </div>
 
-          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-bold flex items-center justify-center text-xs">SBL</div>
-            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Sablon Presisi (Silkscreen)</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Warna solid stabil, ekonomis untuk partai ratusan hingga ribuan pcs.</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Payung Lipat/Golf, Tumbler Silinder, Tote Bag Spunbond.</p>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2">Tinta: High-Grade Industrial Epoxy Ink</div>
+          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold flex items-center justify-center text-xs">SBL</div>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Sablon Presisi (Silkscreen)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Warna solid stabil, ekonomis untuk partai ratusan hingga ribuan pcs.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Payung Lipat/Golf, Tumbler Silinder, Tote Bag Spunbond.</p>
+            <div class="text-xs text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2.5">Tinta: High-Grade Industrial Epoxy Ink</div>
           </div>
 
-          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-bold flex items-center justify-center text-xs">DTF</div>
-            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">DTF UV (Stiker Kristal)</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Hasil timbul 3D mengkilap tanpa batas bidang datar.</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Tumbler melengkung, kemasan mika, gadget plastik.</p>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2">Karakteristik: Tahan gores & tahan cuci air</div>
+          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold flex items-center justify-center text-xs">DTF</div>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">DTF UV (Stiker Kristal)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Hasil timbul 3D mengkilap tanpa batas bidang datar.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Tumbler melengkung, kemasan mika, gadget plastik.</p>
+            <div class="text-xs text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2.5">Karakteristik: Tahan gores &amp; tahan cuci air</div>
           </div>
 
-          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-bold flex items-center justify-center text-xs">3D</div>
-            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Laser 3D Surface Engrave</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Efek relief tekstur unik pada permukaan kemasan.</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Wooden Box, Plakat Akrilik, Kemasan Eksklusif.</p>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2">Presisi: Toleransi mikro 0.05 mm</div>
+          <div class="card-hover bg-white dark:bg-navy-900 rounded-xl border border-slate-200/90 dark:border-navy-800 hover:border-gold-500/50 p-6 space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-navy-900 dark:bg-gold-500/15 text-gold-400 border border-gold-500/30 font-heading font-bold flex items-center justify-center text-xs">3D</div>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-navy-950 dark:text-white">Laser 3D Surface Engrave</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Terbaik untuk:</strong> Efek relief tekstur unik pada permukaan kemasan.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><strong>Cocok untuk:</strong> Wooden Box, Plakat Akrilik, Kemasan Eksklusif.</p>
+            <div class="text-xs text-slate-400 border-t border-slate-100 dark:border-navy-800 pt-2.5">Presisi: Toleransi mikro 0.05 mm</div>
           </div>
         </div>
 
         <!-- Custom Design Service Guarantee -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-8 shadow-sm transition-colors">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/90 dark:border-navy-800 p-8 shadow-sm transition-colors">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-3">
-              <span class="text-xs uppercase tracking-wider text-gold-600 dark:text-gold-400 font-bold">Layanan Artwork Gratis</span>
-              <h2 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Tidak Punya File Vector? Kami Bantu Siapkan Mockup Gratis</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div class="lg:col-span-8 space-y-2.5">
+              <span class="type-eyebrow text-gold-700 dark:text-gold-400">Layanan Artwork Gratis</span>
+              <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-navy-950 dark:text-white">Tidak Punya File Vector? Kami Bantu Siapkan Mockup Gratis</h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Tim desainer kami siap membantu menyesuaikan ukuran, memisahkan warna sablon, dan merender digital proof 3D ke produk pilihan Anda secara gratis sebelum produksi dimulai.
               </p>
             </div>
             <div class="lg:col-span-4 text-center lg:text-right">
-              <a href="https://wa.me/6289677366058?text=Halo%20Liebe%20Pyrus%2C%20saya%20ingin%20berkonsultasi%20desain%20mockup%20logo%20untuk%20souvenir." target="_blank" class="inline-block px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs shadow transition">
+              <a href="https://wa.me/6289677366058?text=Halo%20Agung%20Hiday%20(Liebe%20Pyrus)%2C%20saya%20ingin%20berkonsultasi%20desain%20mockup%20logo%20untuk%20souvenir." target="_blank" class="inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-heading font-bold text-sm shadow transition">
                 Kirim File Logo via WhatsApp &rarr;
               </a>
             </div>
@@ -868,100 +1149,113 @@
     <!-- ========================================== -->
     <!-- VIEW: KUALITAS & GARANSI                   -->
     <!-- ========================================== -->
-    <div id="view-quality" class="view-panel hidden py-10 bg-slate-50 dark:bg-navy-950 transition-colors">
+    <div id="view-quality" class="view-panel hidden py-10 bg-canvas dark:bg-navy-950 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200 dark:border-navy-800 shadow-sm transition-colors">
-          <div class="max-w-3xl space-y-3">
-            <span class="text-xs uppercase tracking-widest text-gold-600 dark:text-gold-400 font-bold">Standar Fisik & Akuntabilitas</span>
-            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">Kualitas Bukan Klaim. Ini Standar Kami.</h1>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200/90 dark:border-navy-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-navy-800"></div>
+          <div class="max-w-3xl space-y-2.5">
+            <span class="type-eyebrow text-gold-700 dark:text-gold-400">Standar Fisik &amp; Akuntabilitas</span>
+            <h1 tabindex="-1" class="view-heading font-heading type-h1 text-navy-950 dark:text-white outline-none">Kualitas Bukan Klaim. Ini Standar Kami.</h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Setiap produk yang meninggalkan gudang kami telah melalui 4 tahap pemeriksaan ketat. Reputasi reseller dan perusahaan Anda adalah prioritas nomor satu kami.
             </p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
-          <div class="bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200 dark:border-navy-800 space-y-2 shadow-sm">
-            <div class="text-3xl font-heading font-extrabold text-gold-600 dark:text-gold-400">100%</div>
-            <div class="font-heading font-bold text-sm text-slate-900 dark:text-white">QC Fisik 1-per-1</div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Setiap unit botol, payung, dan buku diperiksa tanpa sampel acak.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200/90 dark:border-navy-800 space-y-2 shadow-sm">
+            <div class="text-3xl font-heading font-extrabold text-gold-700 dark:text-gold-400 tabular-nums">100%</div>
+            <div class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">QC Fisik 1-per-1</div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Setiap unit botol, payung, dan buku diperiksa tanpa sampel acak.</p>
           </div>
-          <div class="bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200 dark:border-navy-800 space-y-2 shadow-sm">
-            <div class="text-3xl font-heading font-extrabold text-gold-600 dark:text-gold-400">12 Bulan</div>
-            <div class="font-heading font-bold text-sm text-slate-900 dark:text-white">Garansi Elektronik</div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Ganti unit baru bila ada cacat fungsi pada baterai atau komponen sirkuit.</p>
+          <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200/90 dark:border-navy-800 space-y-2 shadow-sm">
+            <div class="text-3xl font-heading font-extrabold text-gold-700 dark:text-gold-400 tabular-nums">12 Bulan</div>
+            <div class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Garansi Elektronik</div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ganti unit baru bila ada cacat fungsi pada baterai atau komponen sirkuit.</p>
           </div>
-          <div class="bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200 dark:border-navy-800 space-y-2 shadow-sm">
-            <div class="text-3xl font-heading font-extrabold text-gold-600 dark:text-gold-400">SUS 304</div>
-            <div class="font-heading font-bold text-sm text-slate-900 dark:text-white">Food Grade Lab Test</div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Material dalam tumbler bebas racun BPA dan aman kontak dengan air panas/dingin.</p>
+          <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200/90 dark:border-navy-800 space-y-2 shadow-sm">
+            <div class="text-3xl font-heading font-extrabold text-gold-700 dark:text-gold-400 tabular-nums">SUS 304</div>
+            <div class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Food Grade Lab Test</div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Material dalam tumbler bebas racun BPA dan aman kontak dengan air panas/dingin.</p>
           </div>
-          <div class="bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200 dark:border-navy-800 space-y-2 shadow-sm">
-            <div class="text-3xl font-heading font-extrabold text-gold-600 dark:text-gold-400">0 Biaya</div>
-            <div class="font-heading font-bold text-sm text-slate-900 dark:text-white">Mockup Persetujuan</div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Preview digital visual dikirim sebelum pencetakan massal dimulai.</p>
+          <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-xl border border-slate-200/90 dark:border-navy-800 space-y-2 shadow-sm">
+            <div class="text-3xl font-heading font-extrabold text-gold-700 dark:text-gold-400 tabular-nums">0 Biaya</div>
+            <div class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Mockup Persetujuan</div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Preview digital visual dikirim sebelum pencetakan massal dimulai.</p>
           </div>
         </div>
 
         <!-- 4-Stage QC Detail -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-8 space-y-6 shadow-sm transition-colors">
-          <h2 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">4 Tahap Quality Control Liebe Pyrus</h2>
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div class="p-4 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 space-y-2">
-              <span class="text-xs bg-navy-900 text-gold-400 font-bold px-2 py-0.5 rounded">Tahap 1</span>
-              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Pemeriksaan Visual</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400">Mengecek tidak ada goresan, denting material, atau cacat lapisan cat.</p>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/90 dark:border-navy-800 p-6 sm:p-8 space-y-6 shadow-sm transition-colors">
+          <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-navy-950 dark:text-white">4 Tahap Quality Control Liebe Pyrus</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+            <div class="p-4 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/80 dark:border-navy-800 space-y-2">
+              <span class="inline-block text-[11px] bg-navy-900 text-gold-400 font-heading font-bold px-2.5 py-0.5 rounded">Tahap 1</span>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Pemeriksaan Visual</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Mengecek tidak ada goresan, denting material, atau cacat lapisan cat.</p>
             </div>
-            <div class="p-4 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 space-y-2">
-              <span class="text-xs bg-navy-900 text-gold-400 font-bold px-2 py-0.5 rounded">Tahap 2</span>
-              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Uji Fungsional</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400">Menguji arus output baterai, pairing Bluetooth TWS, dan mekanisme buka payung.</p>
+            <div class="p-4 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/80 dark:border-navy-800 space-y-2">
+              <span class="inline-block text-[11px] bg-navy-900 text-gold-400 font-heading font-bold px-2.5 py-0.5 rounded">Tahap 2</span>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Uji Fungsional</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Menguji arus output baterai, pairing Bluetooth TWS, dan mekanisme buka payung.</p>
             </div>
-            <div class="p-4 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 space-y-2">
-              <span class="text-xs bg-navy-900 text-gold-400 font-bold px-2 py-0.5 rounded">Tahap 3</span>
-              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Quality Check Logo</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400">Memeriksa akurasi warna Pantone, ketepatan posisi cetak, dan daya rekat tinta.</p>
+            <div class="p-4 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/80 dark:border-navy-800 space-y-2">
+              <span class="inline-block text-[11px] bg-navy-900 text-gold-400 font-heading font-bold px-2.5 py-0.5 rounded">Tahap 3</span>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Quality Check Logo</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Memeriksa akurasi warna Pantone, ketepatan posisi cetak, dan daya rekat tinta.</p>
             </div>
-            <div class="p-4 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 space-y-2">
-              <span class="text-xs bg-navy-900 text-gold-400 font-bold px-2 py-0.5 rounded">Tahap 4</span>
-              <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white">Pemeriksaan Kemasan</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400">Pemberian bubble wrap dan segel karton luar yang kokoh untuk kiriman ekspedisi.</p>
+            <div class="p-4 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/80 dark:border-navy-800 space-y-2">
+              <span class="inline-block text-[11px] bg-navy-900 text-gold-400 font-heading font-bold px-2.5 py-0.5 rounded">Tahap 4</span>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-navy-950 dark:text-white">Pemeriksaan Kemasan</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Pemberian bubble wrap dan segel karton luar yang kokoh untuk kiriman ekspedisi.</p>
             </div>
           </div>
         </div>
 
-        <!-- Interactive FAQ Accordion -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-8 space-y-6 shadow-sm transition-colors">
-          <h2 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Pertanyaan yang Sering Diajukan (FAQ Kualitas)</h2>
+        <!-- Interactive FAQ Accordion (Smooth CSS Grid Transition) -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/90 dark:border-navy-800 p-6 sm:p-8 space-y-6 shadow-sm transition-colors">
+          <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-navy-950 dark:text-white">Pertanyaan yang Sering Diajukan (FAQ Kualitas)</h2>
           <div class="space-y-3">
-            <div class="border border-slate-200 dark:border-navy-800 rounded-xl overflow-hidden">
-              <button onclick="toggleFaq('faq-1')" class="w-full p-4 text-left font-heading font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-navy-800/50">
+            <div class="border border-slate-200/90 dark:border-navy-800 rounded-xl overflow-hidden">
+              <button type="button" id="faq-1-btn" aria-expanded="false" aria-controls="faq-1" onclick="toggleFaq('faq-1')" class="w-full p-4 text-left font-heading font-bold text-sm sm:text-base text-navy-900 dark:text-slate-100 flex items-center justify-between gap-4 hover:bg-canvas dark:hover:bg-navy-800/50">
                 <span>Bagaimana mekanisme klaim garansi 1 tahun untuk produk elektronik?</span>
-                <span id="faq-1-icon" class="text-lg leading-none">+</span>
+                <span class="faq-icon text-xl leading-none text-gold-700 dark:text-gold-400 shrink-0" aria-hidden="true">+</span>
               </button>
-              <div id="faq-1" class="hidden p-4 pt-0 text-xs text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-navy-800">
-                Cukup hubungi tim support kami dengan melampirkan foto/video kendala produk serta nomor invoice Anda. Unit pengganti baru akan segera dikirim tanpa prosedur berbelit.
+              <div id="faq-1" data-open="false" class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-4 pb-4 pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-navy-800">
+                    Cukup hubungi tim support kami dengan melampirkan foto/video kendala produk serta nomor invoice Anda. Unit pengganti baru akan segera dikirim tanpa prosedur berbelit.
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="border border-slate-200 dark:border-navy-800 rounded-xl overflow-hidden">
-              <button onclick="toggleFaq('faq-2')" class="w-full p-4 text-left font-heading font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-navy-800/50">
+            <div class="border border-slate-200/90 dark:border-navy-800 rounded-xl overflow-hidden">
+              <button type="button" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2" onclick="toggleFaq('faq-2')" class="w-full p-4 text-left font-heading font-bold text-sm sm:text-base text-navy-900 dark:text-slate-100 flex items-center justify-between gap-4 hover:bg-canvas dark:hover:bg-navy-800/50">
                 <span>Apakah bisa minta sampel fisik sebelum produksi massal?</span>
-                <span id="faq-2-icon" class="text-lg leading-none">+</span>
+                <span class="faq-icon text-xl leading-none text-gold-700 dark:text-gold-400 shrink-0" aria-hidden="true">+</span>
               </button>
-              <div id="faq-2" class="hidden p-4 pt-0 text-xs text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-navy-800">
-                Tentu bisa. Kami menyediakan layanan approval sample cetak (proof sample) fisik untuk pesanan di atas volume tertentu atau dengan biaya sample yang dapat dikreditkan saat pesanan utama berjalan.
+              <div id="faq-2" data-open="false" class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-4 pb-4 pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-navy-800">
+                    Tentu bisa. Kami menyediakan layanan approval sample cetak (proof sample) fisik untuk pesanan di atas volume tertentu atau dengan biaya sample yang dapat dikreditkan saat pesanan utama berjalan.
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="border border-slate-200 dark:border-navy-800 rounded-xl overflow-hidden">
-              <button onclick="toggleFaq('faq-3')" class="w-full p-4 text-left font-heading font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-navy-800/50">
+            <div class="border border-slate-200/90 dark:border-navy-800 rounded-xl overflow-hidden">
+              <button type="button" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3" onclick="toggleFaq('faq-3')" class="w-full p-4 text-left font-heading font-bold text-sm sm:text-base text-navy-900 dark:text-slate-100 flex items-center justify-between gap-4 hover:bg-canvas dark:hover:bg-navy-800/50">
                 <span>Bagaimana cara kerja Blind Dropship untuk reseller?</span>
-                <span id="faq-3-icon" class="text-lg leading-none">+</span>
+                <span class="faq-icon text-xl leading-none text-gold-700 dark:text-gold-400 shrink-0" aria-hidden="true">+</span>
               </button>
-              <div id="faq-3" class="hidden p-4 pt-0 text-xs text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-navy-800">
-                Seluruh kemasan luar, lakban pengaman, dan surat jalan pengiriman akan dicetak atas nama perusahaan / agensi Anda tanpa logo Liebe Pyrus sedikitpun. Kerahasiaan klien Anda terjamin aman 100%.
+              <div id="faq-3" data-open="false" class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-4 pb-4 pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-navy-800">
+                    Seluruh kemasan luar, lakban pengaman, dan surat jalan pengiriman akan dicetak atas nama perusahaan / agensi Anda tanpa logo Liebe Pyrus sedikitpun. Kerahasiaan klien Anda terjamin aman 100%.
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -973,15 +1267,16 @@
     <!-- ========================================== -->
     <!-- VIEW: KONTAK & RFQ FORM (WITH OTP MODAL)   -->
     <!-- ========================================== -->
-    <div id="view-contact" class="view-panel hidden py-10 bg-slate-50 dark:bg-navy-950 transition-colors">
+    <div id="view-contact" class="view-panel hidden py-10 bg-canvas dark:bg-navy-950 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200 dark:border-navy-800 shadow-sm transition-colors">
-          <div class="max-w-3xl space-y-3">
-            <span class="text-xs uppercase tracking-widest text-gold-600 dark:text-gold-400 font-bold">Konsultasi B2B · PIC: Agung Hiday</span>
-            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white">Hubungi Agung Hiday (Sales B2B Liebe Pyrus)</h1>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200/90 dark:border-navy-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-navy-800"></div>
+          <div class="max-w-3xl space-y-2.5">
+            <span class="type-eyebrow text-gold-700 dark:text-gold-400">Konsultasi B2B · PIC: Agung Hiday</span>
+            <h1 tabindex="-1" class="view-heading font-heading type-h1 text-navy-950 dark:text-white outline-none">Hubungi Agung Hiday (Sales B2B Liebe Pyrus)</h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              Kirimkan rincian kebutuhan souvenir atau paket seminar kit perusahaan Anda. Tim kami yang dipimpin oleh Agung Hiday (Bekasi, Indonesia) siap memberikan respon cepat & konsultasi 100% gratis.
+              Kirimkan rincian kebutuhan souvenir atau paket seminar kit perusahaan Anda. Tim kami yang dipimpin oleh Agung Hiday (Bekasi, Indonesia) siap memberikan respon cepat &amp; konsultasi 100% gratis.
             </p>
           </div>
         </div>
@@ -989,38 +1284,38 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           <!-- Contact Form -->
-          <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-6 sm:p-8 shadow-sm space-y-6 transition-colors">
-            <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Formulir Permintaan Penawaran Resmi (RFQ)</h2>
+          <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/90 dark:border-navy-800 p-6 sm:p-8 shadow-sm space-y-6 transition-colors">
+            <h2 class="font-heading font-bold text-lg sm:text-xl text-navy-950 dark:text-white">Formulir Permintaan Penawaran Resmi (RFQ)</h2>
             
             <form id="contact-rfq-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Lengkap *</label>
-                  <input type="text" id="rfq-name" required placeholder="Budi Santoso" class="w-full text-xs p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
+                  <label for="rfq-name" class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap *</label>
+                  <input type="text" id="rfq-name" required placeholder="Budi Santoso" class="w-full text-base sm:text-sm p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
                 </div>
                 <div>
-                  <label class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Perusahaan / Instansi *</label>
-                  <input type="text" id="rfq-company" required placeholder="PT Nusantara Maju" class="w-full text-xs p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
+                  <label for="rfq-company" class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Perusahaan / Instansi *</label>
+                  <input type="text" id="rfq-company" required placeholder="PT Nusantara Maju" class="w-full text-base sm:text-sm p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor WhatsApp / HP *</label>
-                  <input type="tel" id="rfq-phone" required placeholder="081234567890" class="w-full text-xs p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
+                  <label for="rfq-phone" class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp / HP *</label>
+                  <input type="tel" id="rfq-phone" required placeholder="081234567890" class="w-full text-base sm:text-sm p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
                 </div>
                 <div>
-                  <label class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1">Email Perusahaan (Verifikasi OTP) *</label>
-                  <input type="email" id="rfq-email" required placeholder="procurement@perusahaan.co.id" class="w-full text-xs p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
+                  <label for="rfq-email" class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Perusahaan (Verifikasi OTP) *</label>
+                  <input type="email" id="rfq-email" required placeholder="procurement@perusahaan.co.id" class="w-full text-base sm:text-sm p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1">Kategori Produk yang Diminati *</label>
-                <select id="rfq-category" class="w-full text-xs p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
-                  <option value="Gadget">Gadget & Elektronik (Powerbank, TWS, USB)</option>
+                <label for="rfq-category" class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1.5">Kategori Produk yang Diminati *</label>
+                <select id="rfq-category" class="w-full text-base sm:text-sm p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500">
+                  <option value="Gadget">Gadget &amp; Elektronik (Speaker, Powerbank, TWS, USB)</option>
                   <option value="Tumbler">Tumbler Stainless Steel SUS 304</option>
-                  <option value="Stationery">Stationery, Agenda Kulit, & Pen Set</option>
+                  <option value="Stationery">Stationery, Agenda Kulit, &amp; Pen Set</option>
                   <option value="Payung">Payung Promosi (Lipat 3 / Golf / Kapsul)</option>
                   <option value="Seminar Kit">Paket Seminar Kit Custom Lengkap</option>
                   <option value="Lainnya">Kebutuhan Custom Lainnya</option>
@@ -1028,14 +1323,14 @@
               </div>
 
               <div>
-                <label class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1">Detail Kebutuhan & Estimasi Quantity *</label>
-                <textarea id="rfq-message" rows="4" required placeholder="Contoh: Butuh penawaran 200 pcs tumbler SUS 304 grafir laser logo untuk acara gathering bulan depan." class="w-full text-xs p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500"></textarea>
+                <label for="rfq-message" class="block text-xs font-heading font-bold text-slate-700 dark:text-slate-300 mb-1.5">Detail Kebutuhan &amp; Estimasi Quantity *</label>
+                <textarea id="rfq-message" rows="4" required placeholder="Contoh: Butuh penawaran 200 pcs tumbler SUS 304 grafir laser logo untuk acara gathering bulan depan." class="w-full text-base sm:text-sm p-3 rounded-lg border border-slate-300 dark:border-navy-700 bg-canvas dark:bg-navy-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-gold-500"></textarea>
               </div>
 
-              <div id="rfq-feedback" class="text-xs hidden p-3 rounded-lg"></div>
+              <div id="rfq-feedback" class="text-sm hidden p-3.5 rounded-lg"></div>
 
-              <button type="submit" class="w-full py-3.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 font-heading font-bold text-sm transition flex items-center justify-center gap-2 shadow">
-                <span>Kirim Pesan & Verifikasi OTP</span>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-gold-400 dark:text-navy-950 font-heading font-bold text-sm transition flex items-center justify-center gap-2 shadow">
+                <span>Kirim Pesan &amp; Verifikasi OTP</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
               </button>
             </form>
@@ -1043,45 +1338,45 @@
 
           <!-- Direct Contacts -->
           <div class="lg:col-span-5 space-y-6">
-            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-6 shadow-sm space-y-4 transition-colors">
-              <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Kontak Cepat Tim Sales</h3>
-              <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
-                <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-100 dark:border-navy-800">
-                  <div class="p-2 rounded bg-emerald-100 text-emerald-700 font-bold">WA</div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/90 dark:border-navy-800 p-6 shadow-sm space-y-4 transition-colors">
+              <h3 class="font-heading font-bold text-lg text-navy-950 dark:text-white">Kontak Cepat Tim Sales</h3>
+              <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/70 dark:border-navy-800">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-700/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-700/20 font-heading font-bold text-xs flex items-center justify-center shrink-0">WA</div>
                   <div>
-                    <div class="font-heading font-bold text-slate-800 dark:text-slate-100">WhatsApp B2B (Agung Hiday)</div>
-                    <div class="text-slate-500 dark:text-slate-400">Respon tercepat &lt; 1 jam kerja</div>
-                    <a href="https://wa.me/6289677366058" target="_blank" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">+62 896-7736-6058</a>
+                    <div class="font-heading font-bold text-navy-950 dark:text-slate-100">WhatsApp B2B (Agung Hiday)</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Respon tercepat &lt; 1 jam kerja</div>
+                    <a href="https://wa.me/6289677366058" target="_blank" class="text-emerald-700 dark:text-emerald-400 font-heading font-bold hover:underline tabular-nums">+62 896-7736-6058</a>
                   </div>
                 </div>
 
-                <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-100 dark:border-navy-800">
-                  <div class="p-2 rounded bg-navy-100 text-navy-800 font-bold">EM</div>
+                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/70 dark:border-navy-800">
+                  <div class="w-10 h-10 rounded-lg bg-navy-100 dark:bg-navy-800 text-navy-800 dark:text-gold-400 border border-navy-200 dark:border-navy-700 font-heading font-bold text-xs flex items-center justify-center shrink-0">EM</div>
                   <div>
-                    <div class="font-heading font-bold text-slate-800 dark:text-slate-100">Email Resmi RFQ</div>
-                    <div class="text-slate-500 dark:text-slate-400">Agung Hiday (Senior B2B Consultant)</div>
-                    <a href="mailto:agungpyrus@liebe.co.id" class="text-gold-600 dark:text-gold-400 font-bold hover:underline">agungpyrus@liebe.co.id</a>
+                    <div class="font-heading font-bold text-navy-950 dark:text-slate-100">Email Resmi RFQ</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Agung Hiday (Senior B2B Consultant)</div>
+                    <a href="mailto:agungpyrus@liebe.co.id" class="text-gold-700 dark:text-gold-400 font-heading font-bold hover:underline">agungpyrus@liebe.co.id</a>
                   </div>
                 </div>
 
-                <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-100 dark:border-navy-800">
-                  <div class="p-2 rounded bg-gold-100 text-gold-700 font-bold">LK</div>
+                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-canvas dark:bg-navy-950 border border-slate-200/70 dark:border-navy-800">
+                  <div class="w-10 h-10 rounded-lg bg-gold-100 dark:bg-gold-500/15 text-gold-700 dark:text-gold-400 border border-gold-200 dark:border-gold-500/25 font-heading font-bold text-xs flex items-center justify-center shrink-0">LK</div>
                   <div>
-                    <div class="font-heading font-bold text-slate-800 dark:text-slate-100">Showroom & Workshop</div>
-                    <div class="text-slate-500 dark:text-slate-400">Bekasi, Indonesia</div>
-                    <div class="text-[11px] text-slate-400">Senin - Jumat 09.00 - 17.30 WIB</div>
+                    <div class="font-heading font-bold text-navy-950 dark:text-slate-100">Showroom &amp; Workshop</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Bekasi, Indonesia</div>
+                    <div class="text-xs text-slate-400">Senin - Jumat 09.00 - 17.30 WIB</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Security Badge -->
-            <div class="p-4 rounded-xl bg-slate-900 dark:bg-navy-900 text-white text-xs space-y-1.5 border border-slate-800 dark:border-navy-800 shadow-sm">
-              <div class="text-gold-400 font-heading font-bold flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"></path></svg>
+            <div class="p-5 rounded-2xl cta-ambient text-white text-sm space-y-2 border border-navy-800 shadow-sm">
+              <div class="text-gold-400 font-heading font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"></path></svg>
                 Jaminan Kerahasiaan Data (NDA)
               </div>
-              <p class="text-slate-300">Seluruh data, rancangan logo, dan informasi internal perusahaan Anda dilindungi NDA secara ketat.</p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Seluruh data, rancangan logo, dan informasi internal perusahaan Anda dilindungi NDA secara ketat.</p>
             </div>
           </div>
 
@@ -1176,11 +1471,11 @@
             </table>
           </div>
 
-          <div class="pt-2 space-y-2">
-            <a id="modal-wa-btn" href="#" target="_blank" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs flex items-center justify-center gap-2 transition shadow">
+          <div class="pt-2 space-y-2.5">
+            <a id="modal-wa-btn" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-heading font-bold text-sm flex items-center justify-center gap-2 transition shadow">
               <span>Minta Penawaran Resmi via WhatsApp</span>
             </a>
-            <button onclick="requestRfqFromModal()" class="w-full py-2.5 rounded-lg border border-slate-300 dark:border-navy-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-navy-800 font-heading font-semibold text-xs transition">
+            <button onclick="requestRfqFromModal()" class="w-full py-2.5 rounded-xl border border-slate-300 dark:border-navy-700 text-navy-900 dark:text-slate-200 hover:bg-canvas dark:hover:bg-navy-800 font-heading font-semibold text-sm transition">
               Kirim via Formulir RFQ Web
             </button>
           </div>
@@ -1603,25 +1898,26 @@
     initWaAttribution();
 
     // ---------------------------------------------
-    // NAVIGATION & VIEW SWITCHING
+    // NAVIGATION & VIEW SWITCHING (VIEW TRANSITIONS API)
     // ---------------------------------------------
-    function showView(viewName) {
+    let currentViewName = 'home';
+
+    function applyViewSwitch(viewName) {
       document.querySelectorAll('.view-panel').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.nav-link').forEach(el => {
         el.removeAttribute('aria-current');
-        el.className = 'nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        el.className = 'nav-link text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white';
       });
 
       const target = document.getElementById(`view-${viewName}`);
       if (target) {
         target.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       const activeNav = document.getElementById(`nav-${viewName}`);
       if (activeNav) {
         activeNav.setAttribute('aria-current', 'page');
-        activeNav.className = 'nav-link text-slate-900 dark:text-white font-semibold';
+        activeNav.className = 'nav-link text-navy-900 dark:text-white font-semibold';
       }
 
       if (viewName === 'catalog') {
@@ -1629,11 +1925,106 @@
       } else if (viewName === 'seminar-kit') {
         renderSeminarKits();
       }
+
+      currentViewName = viewName;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      initScrollReveal(target);
     }
 
-    function toggleMobileMenu() {
+    function focusViewHeading(viewName) {
+      const target = document.getElementById(`view-${viewName}`);
+      const heading = target ? target.querySelector('.view-heading') : null;
+      if (heading) {
+        heading.focus({ preventScroll: true });
+      }
+    }
+
+    function showView(viewName) {
+      if (viewName === currentViewName) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || prefersReduced) {
+        applyViewSwitch(viewName);
+        focusViewHeading(viewName);
+        return;
+      }
+
+      const transition = document.startViewTransition(() => {
+        applyViewSwitch(viewName);
+      });
+      transition.finished.finally(() => {
+        focusViewHeading(viewName);
+      });
+    }
+
+    function toggleMobileMenu(forceState) {
       const drawer = document.getElementById('mobile-drawer');
-      drawer.classList.toggle('hidden');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!drawer) return;
+      const isCurrentlyOpen = drawer.getAttribute('data-open') === 'true';
+      const nextOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+      drawer.setAttribute('data-open', nextOpen ? 'true' : 'false');
+      if (btn) btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    }
+
+    // ---------------------------------------------
+    // ELEGANT MARQUEE PAUSE/PLAY (WCAG 2.2.2)
+    // ---------------------------------------------
+    function toggleMarquee() {
+      const shell = document.getElementById('trust-marquee');
+      const label = document.getElementById('marquee-toggle-label');
+      const icon = document.getElementById('marquee-toggle-icon');
+      if (!shell) return;
+      const isPaused = shell.classList.toggle('is-paused');
+      if (label) label.textContent = isPaused ? 'Putar' : 'Jeda';
+      if (icon) icon.innerHTML = isPaused ? '&#9654;' : '&#10074;&#10074;';
+    }
+
+    // ---------------------------------------------
+    // SCROLL REVEAL & HEADER ELEVATION
+    // ---------------------------------------------
+    let revealObserver = null;
+
+    function initScrollReveal(scope) {
+      const root = scope || document;
+      const items = root.querySelectorAll('.reveal');
+      if (!items.length) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+      }
+
+      items.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    function initHeaderScroll() {
+      const header = document.getElementById('site-header');
+      if (!header) return;
+      const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     }
 
     // ---------------------------------------------
@@ -1870,24 +2261,24 @@
 
         card.innerHTML = `
           <div class="space-y-3 cursor-pointer" onclick="openProductModal('${p.id}')">
-            <div class="h-48 rounded-lg bg-slate-100 dark:bg-navy-950 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300">
+            <div class="h-48 rounded-lg bg-canvas dark:bg-navy-950 relative overflow-hidden">
               <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80'">
-              <span class="text-xs absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-navy-950/85 backdrop-blur-sm text-gold-400 font-bold border border-gold-500/30 shadow-sm">${p.badge}</span>
+              <span class="text-[11px] absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-navy-950/85 backdrop-blur-sm text-gold-300 font-heading font-bold border border-gold-500/30 shadow-sm">${p.badge}</span>
             </div>
             <div>
-              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                 <span>${p.sku}</span>
-                <span>MOQ: ${p.moq} pcs</span>
+                <span>MOQ ${p.moq} pcs</span>
               </div>
-              <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white mt-1 line-clamp-2 group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">${p.name}</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${p.desc}</p>
+              <h4 class="font-heading font-bold text-sm sm:text-[15px] text-navy-950 dark:text-white mt-1 line-clamp-2 group-hover:text-gold-700 dark:group-hover:text-gold-400 transition">${p.name}</h4>
+              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${p.desc}</p>
             </div>
-            <div class="flex flex-wrap gap-1 pt-1">${printBadges}</div>
+            <div class="flex flex-wrap gap-1.5 pt-1">${printBadges}</div>
           </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-navy-800 mt-4 flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${p.warranty}</span>
-            <button onclick="openProductModal('${p.id}')" class="px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-gold-400 dark:bg-navy-800 dark:hover:bg-navy-700 text-xs font-heading font-bold transition">
-              Detail & RFQ
+          <div class="pt-3.5 border-t border-slate-100 dark:border-navy-800 mt-4 flex items-center justify-between">
+            <span class="text-xs font-heading font-semibold text-gold-700 dark:text-gold-400 tabular-nums">${p.warranty}</span>
+            <button onclick="openProductModal('${p.id}')" class="px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 dark:bg-navy-800 dark:hover:bg-navy-700 text-xs font-heading font-bold transition">
+              Detail &amp; RFQ
             </button>
           </div>
         `;
@@ -1936,22 +2327,22 @@
           <div class="space-y-3">
             <div class="h-44 rounded-lg overflow-hidden relative shadow-inner">
               <img src="${k.image}" alt="${k.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
-              <span class="absolute top-2.5 left-2.5 text-xs bg-navy-950/85 backdrop-blur-sm text-gold-400 font-bold px-2 py-0.5 rounded border border-gold-500/30">${k.budgetLabel}</span>
-              <span class="absolute bottom-2.5 right-2.5 text-[11px] bg-slate-900/85 backdrop-blur-sm text-white px-2 py-0.5 rounded">${k.packaging}</span>
+              <span class="absolute top-2.5 left-2.5 text-xs bg-navy-950/85 backdrop-blur-sm text-gold-300 font-heading font-bold px-2.5 py-0.5 rounded border border-gold-500/30 tabular-nums">${k.budgetLabel}</span>
+              <span class="absolute bottom-2.5 right-2.5 text-[11px] bg-navy-950/85 backdrop-blur-sm text-slate-100 px-2 py-0.5 rounded">${k.packaging}</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">${k.eventType}</span>
+              <span class="text-xs text-gold-700 dark:text-gold-400 font-heading font-bold uppercase tracking-wider">${k.eventType}</span>
               <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${k.packaging}</span>
             </div>
-            <h3 class="font-heading font-extrabold text-lg text-slate-900 dark:text-white">${k.name}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">${k.desc}</p>
-            <div class="bg-slate-50 dark:bg-navy-950 rounded-lg p-3 border border-slate-100 dark:border-navy-800">
-              <span class="text-[11px] font-heading font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Komponen Isi Paket (${k.itemCount} Item):</span>
-              <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1">${itemsList}</ul>
+            <h3 class="font-heading font-extrabold text-base sm:text-lg text-navy-950 dark:text-white">${k.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">${k.desc}</p>
+            <div class="bg-canvas dark:bg-navy-950 rounded-lg p-3.5 border border-slate-200/70 dark:border-navy-800">
+              <span class="text-xs font-heading font-bold text-navy-900 dark:text-slate-200 block mb-1.5">Komponen Isi Paket (${k.itemCount} Item):</span>
+              <ul class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 space-y-1">${itemsList}</ul>
             </div>
           </div>
           <div class="pt-2">
-            <a href="https://wa.me/6289677366058?text=${waText}" target="_blank" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition shadow">
+            <a href="https://wa.me/6289677366058?text=${waText}" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shadow">
               <span>Minta Penawaran Paket Ini via WA</span>
             </a>
           </div>
@@ -2057,20 +2448,15 @@
     }
 
     // ---------------------------------------------
-    // FAQ ACCORDION (QUALITY VIEW)
+    // FAQ ACCORDION (QUALITY VIEW — SMOOTH GRID)
     // ---------------------------------------------
     function toggleFaq(id) {
       const item = document.getElementById(id);
-      const icon = document.getElementById(id + '-icon');
+      const btn = document.getElementById(id + '-btn');
       if (!item) return;
-      const isClosed = item.classList.contains('hidden');
-      if (isClosed) {
-        item.classList.remove('hidden');
-        if (icon) icon.textContent = '−';
-      } else {
-        item.classList.add('hidden');
-        if (icon) icon.textContent = '+';
-      }
+      const isOpen = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
     }
 
     // ---------------------------------------------
@@ -2155,16 +2541,18 @@
     // Initialize Default State on Page Load
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      initHeaderScroll();
+      initScrollReveal(document.getElementById('view-home'));
       renderSubcategories();
       renderCatalog();
       renderSeminarKits();
     });
   </script>
   <!-- Floating WhatsApp Contact Widget (Agung Hiday) -->
-  <aside aria-label="Chat WhatsApp">
-    <a href="https://wa.me/6289677366058?text=Halo%20Agung%20Hiday%20(Liebe%20Pyrus)%2C%20saya%20ingin%20konsultasi%20merchandise%20perusahaan." target="_blank" rel="noopener noreferrer" title="Chat WhatsApp dengan Agung Hiday (+62 896-7736-6058)" class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 rounded-full shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all flex items-center gap-2 group">
+  <aside aria-label="Chat WhatsApp" class="wa-fab-wrap">
+    <a href="https://wa.me/6289677366058?text=Halo%20Agung%20Hiday%20(Liebe%20Pyrus)%2C%20saya%20ingin%20konsultasi%20merchandise%20perusahaan." target="_blank" rel="noopener noreferrer" title="Chat WhatsApp dengan Agung Hiday (+62 896-7736-6058)" class="fixed bottom-6 right-6 z-40 bg-emerald-700 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group">
       <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 11.7c0 4.6-3.8 8.3-8.4 8.3-1.4 0-2.7-.3-3.9-.9L4 20l1-3.5C4.2 15.1 3.8 13.5 3.8 12c0-4.6 3.8-8.3 8.4-8.3S20.6 7.1 20 11.7z"/><path d="M9.2 8.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.8 2.8 4.4 3.8 2.1.8 2.5.6 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.8-.9c-.3-.1-.5-.2-.7.2l-.6.8c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z"/></svg>
-      <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-bold pr-1">Chat Agung Hiday</span>
+      <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-heading font-bold pr-1">Chat Agung Hiday</span>
     </a>
   </aside>
 </body>
